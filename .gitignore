@@ -22,6 +22,9 @@ env/
 # Histacruise session key
 Histacruise/instance/secret_key
 
+# Photos uploaded by Histacruise members
+Histacruise/static/uploads/
+
 # OS
 .DS_Store
 Thumbs.db

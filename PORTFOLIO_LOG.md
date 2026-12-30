@@ -82,7 +82,7 @@ Status: committed and pushed to GitHub on 2026-12-30.
 
 ### Open items
 - [x] Histacruise demo, security changes and corrected case study published
-- [ ] Histacruise: tidy up old uploaded files
+- [x] Histacruise: old uploaded files removed, and new uploads are ignored by Git
 - [ ] Histacruise: remaining Python app fixes (return port, stock chart, countdown delete, phone layout and others)
 - [ ] FlakkOps demo: try a real manifest (private test only, keep it off GitHub)
 - [x] FlakkAi demo published
