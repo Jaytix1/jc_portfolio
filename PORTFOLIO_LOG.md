@@ -77,6 +77,6 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - [ ] On hold, circle back: decide whether the Cruise Price Predictor page should say its data is synthetic
 - [ ] Retire old copies: `jcResume.pdf` (July), `Joshua Cundiff — Resume(C).pdf` (April)
 - [x] Pick a new look for the site (Current)
-- [ ] FlakkAi case study: the picture captioned as the app's interface is really the logo; needs a real screenshot
+- [x] FlakkAi case study: real screenshots of the current app added, and outdated wording fixed (dark theme, Ctrl+Enter, highlighting in the editor)
 - [x] Install Git on this PC (2.56.1)
 - [x] Commit and push
