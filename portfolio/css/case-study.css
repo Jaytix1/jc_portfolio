@@ -1,0 +1,93 @@
+/* ===================================
+   Shared look for the case study pages.
+   Loaded after each page's own <style>, so it wins on colour and shape
+   while the page keeps its own layout.
+   =================================== */
+.case-study { background: var(--mid); }
+
+/* Nav: one link, no menu button, visible on phones too */
+.case-study .nav-link { padding-right: 0; }
+
+/* Hero with a wave into the page */
+.case-study .project-hero, .case-study .case-study-hero {
+    min-height: 0; padding-bottom: clamp(110px, 14vw, 190px); background: var(--deep);
+}
+.case-study .hero-content-wrapper { padding-bottom: 0; }
+.case-study .project-hero::before, .case-study .case-study-hero::before { display: none; }
+.case-study .project-hero::after, .case-study .case-study-hero::after {
+    content: ''; position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(50px, 9vw, 130px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none'%3E%3Cpath fill='%230F3547' d='M0 74C210 8 400 10 640 62S1130 142 1440 38V130H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.case-study .flow { opacity: .5; }
+.case-study .project-hero-title, .case-study .hero-text h1 {
+    font-size: clamp(2.6rem, 6.5vw, 4.8rem); line-height: 1.04;
+    background: none; color: var(--white); -webkit-text-fill-color: currentColor;
+}
+.case-study .phase-title { background: none; color: var(--white); -webkit-text-fill-color: currentColor; }
+.case-study .project-hero-label, .case-study .hero-text .project-label, .case-study .phase-label {
+    padding: 0; background: none; color: var(--teal);
+    font-size: 1.05rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+}
+.case-study .project-hero-subtitle, .case-study .hero-text .tagline { color: var(--pale); }
+.case-study .hero-logo img, .case-study .project-logo svg { filter: none; }
+
+/* Banners sit in the page colour, straight after the wave */
+.case-study .impact-banner, .case-study .stats-bar { background: var(--mid); padding-top: 24px; padding-bottom: 24px; }
+.case-study .stats-bar .stat-num, .case-study .stat-item .number { font-weight: 500; color: var(--teal); }
+
+/* Buttons and tags */
+.case-study .btn-demo, .case-study .btn-source { border-radius: 99px; font-weight: 500; box-shadow: none; }
+.case-study .btn-demo { background: var(--teal); color: var(--on-teal); }
+.case-study .btn-demo:hover { background: var(--white); color: var(--on-teal); box-shadow: none; }
+.case-study .accuracy-badge { background: var(--teal); color: var(--on-teal); font-weight: 500; }
+.case-study .process-number { background: var(--teal); color: var(--on-teal); font-weight: 600; }
+
+/* Soft panels: no side stripes, no coloured top edges */
+.case-study .process-content, .case-study .highlight-box, .case-study .feature-card, .case-study .insight-card,
+.case-study .model-card, .case-study .prediction-card, .case-study .viz-image-wrapper, .case-study .viz-explanation,
+.case-study .featured-viz, .case-study .viz-card, .case-study .tech-block, .case-study .skill-item,
+.case-study .pipeline-diagram, .case-study .phase-divider, .case-study .platform-architecture,
+.case-study .architecture-flow, .case-study .wip-banner, .case-study .stat-item {
+    border-color: transparent; border-left-width: 1px; border-top-width: 1px; border-radius: 32px; box-shadow: none;
+}
+.case-study .phase-divider { background: var(--deep); }
+.case-study .phase-divider::before { display: none; }
+.case-study .highlight-box { background: #17495C; }
+.case-study .problem-highlight, .case-study .problem-box { background: #3B3240; }
+.case-study .process-content .highlight-box, .case-study .viz-explanation .insight-callout { border-radius: 24px; }
+.case-study .viz-card:hover, .case-study .feature-card:hover, .case-study .viz-image-wrapper:hover { box-shadow: none; }
+.case-study .highlight-box li::before { content: ''; top: 1.15em; left: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.case-study .viz-image-wrapper img, .case-study .featured-viz img { border-radius: 18px; }
+.case-study .viz-image-caption, .case-study .featured-viz-caption { font-style: normal; }
+.case-study .code-block, .case-study .terminal-block { border-radius: 20px; }
+.case-study .segments-table th { letter-spacing: 0; text-transform: none; }
+
+.case-study h2, .case-study h3, .case-study h4 { font-weight: 500; }
+.case-study .process-title, .case-study .section-block h2, .case-study .cs-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.case-study .footer { background: var(--mid); }
+
+/* The nav already links back, and this one sat underneath the logo */
+.case-study > .back-link { display: none; }
+.case-study .project-logo img { margin-inline: auto; border-radius: 28px; }
+.case-study .featured-viz img[alt^="FlakkAi"] { height: clamp(220px, 34vw, 400px); object-fit: contain; }
+.case-study .hero-text a[style] { border-radius: 99px !important; font-weight: 500 !important; }
+.case-study .hero-text a[style*="linear-gradient"] { background: var(--teal) !important; color: var(--on-teal) !important; }
+
+/* Bullets for plain lists */
+.case-study .section-block ul, .case-study .cs-section ul { list-style: disc; }
+.case-study .section-block li::marker, .case-study .cs-section li::marker { color: var(--teal); }
+
+/* Cards inside a panel need their own tone */
+.case-study .process-content .feature-card, .case-study .process-content .insight-card, .case-study .process-content .model-card { background: var(--mid); }
+.case-study .process-content .model-card.winner { background: #17495C; }
+.case-study .featured-viz img { box-shadow: none; }
+.case-study img[src$="flakk-ai/images/banner.png"], .case-study .featured-viz img[alt^="FlakkAi"], .case-study .viz-card img[src="images/banner.png"] { background: #E8E5E0; }
+
+@media (max-width: 768px) {
+    .case-study .hero-content-wrapper { text-align: left; }
+    .case-study .hero-logo { justify-content: flex-start; }
+    .case-study .viz-grid { grid-template-columns: minmax(0, 1fr); }
+    .case-study .segments-table { display: block; overflow-x: auto; }
+    .case-study .process-content, .case-study .featured-viz, .case-study .viz-explanation { padding: 24px 20px; }
+}

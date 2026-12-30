@@ -7,14 +7,15 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <style>
         .project-hero {
             min-height: 60vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+            background: linear-gradient(135deg, #0B1C2C 0%, #0C2939 50%, #0C2939 100%);
             position: relative;
             overflow: hidden;
             padding: 120px 20px 80px;
@@ -25,8 +26,8 @@
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             background:
-                radial-gradient(circle at 20% 80%, rgba(78, 205, 196, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(155, 89, 182, 0.15) 0%, transparent 50%);
+                radial-gradient(circle at 20% 80%, rgba(76, 201, 192, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 201, 192, 0.15) 0%, transparent 50%);
         }
 
         .project-hero-content {
@@ -37,8 +38,8 @@
         }
 
         .project-hero-label {
-            color: #9B59B6;
-            font-family: 'Fira Code', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             text-transform: uppercase;
@@ -47,14 +48,14 @@
 
         .project-hero-title {
             font-size: clamp(2.5rem, 5vw, 4rem);
-            color: #e6f1ff;
+            color: #F5FAFA;
             margin-bottom: 1.5rem;
             line-height: 1.2;
         }
 
         .project-hero-subtitle {
             font-size: 1.25rem;
-            color: #8892b0;
+            color: #C3D3DB;
             max-width: 700px;
             margin: 0 auto 2rem;
             line-height: 1.6;
@@ -69,17 +70,17 @@
         }
 
         .tech-badge {
-            background: rgba(155, 89, 182, 0.1);
-            color: #9B59B6;
+            background: rgba(76, 201, 192, 0.1);
+            color: #4CC9C0;
             padding: 0.5rem 1rem;
             border-radius: 25px;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-size: 0.85rem;
-            border: 1px solid rgba(155, 89, 182, 0.3);
+            border: 1px solid rgba(76, 201, 192, 0.3);
         }
 
         .accuracy-badge {
-            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             color: white;
             padding: 0.75rem 1.5rem;
             border-radius: 30px;
@@ -97,7 +98,7 @@
 
         .section-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, #233554, transparent);
+            background: linear-gradient(90deg, transparent, #2B5A70, transparent);
             margin: 4rem 0;
         }
 
@@ -115,7 +116,7 @@
         .process-number {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #9B59B6, #8E44AD);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -128,45 +129,45 @@
 
         .process-title {
             font-size: 1.75rem;
-            color: #e6f1ff;
+            color: #F5FAFA;
         }
 
         .process-content {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             padding: 2rem;
-            border-left: 4px solid #9B59B6;
+            border-left: 4px solid #4CC9C0;
         }
 
         .process-content p {
-            color: #8892b0;
+            color: #C3D3DB;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
 
         .highlight-box {
-            background: rgba(155, 89, 182, 0.1);
-            border: 1px solid rgba(155, 89, 182, 0.3);
+            background: rgba(76, 201, 192, 0.1);
+            border: 1px solid rgba(76, 201, 192, 0.3);
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
         }
 
         .highlight-box.teal {
-            background: rgba(78, 205, 196, 0.1);
-            border-color: rgba(78, 205, 196, 0.3);
+            background: rgba(76, 201, 192, 0.1);
+            border-color: rgba(76, 201, 192, 0.3);
         }
 
         .highlight-box.teal h4 {
-            color: #4ECDC4;
+            color: #4CC9C0;
         }
 
         .highlight-box.teal li::before {
-            color: #4ECDC4;
+            color: #4CC9C0;
         }
 
         .highlight-box h4 {
-            color: #9B59B6;
+            color: #4CC9C0;
             margin-bottom: 0.75rem;
             font-size: 1rem;
         }
@@ -178,7 +179,7 @@
         }
 
         .highlight-box li {
-            color: #a8b2d1;
+            color: #C3D3DB;
             padding: 0.5rem 0;
             padding-left: 1.5rem;
             position: relative;
@@ -188,8 +189,8 @@
             content: '>';
             position: absolute;
             left: 0;
-            color: #9B59B6;
-            font-family: 'Fira Code', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
         }
 
         /* Visualization Sections */
@@ -203,7 +204,7 @@
 
         .viz-section-title {
             font-size: 1.4rem;
-            color: #e6f1ff;
+            color: #F5FAFA;
             margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
@@ -213,7 +214,7 @@
         .viz-section-title .icon {
             width: 32px;
             height: 32px;
-            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -222,7 +223,7 @@
         }
 
         .viz-section-subtitle {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 1rem;
         }
 
@@ -246,7 +247,7 @@
         }
 
         .viz-image-wrapper {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             padding: 1.5rem;
             cursor: pointer;
@@ -265,26 +266,26 @@
 
         .viz-image-caption {
             text-align: center;
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.85rem;
             margin-top: 1rem;
             font-style: italic;
         }
 
         .viz-explanation {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             padding: 2rem;
         }
 
         .viz-explanation h4 {
-            color: #4ECDC4;
+            color: #4CC9C0;
             font-size: 1.1rem;
             margin-bottom: 1rem;
         }
 
         .viz-explanation p {
-            color: #8892b0;
+            color: #C3D3DB;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
@@ -294,15 +295,15 @@
         }
 
         .insight-callout {
-            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(68, 160, 141, 0.05));
-            border: 1px solid rgba(78, 205, 196, 0.3);
+            background: linear-gradient(135deg, rgba(76, 201, 192, 0.1), rgba(76, 201, 192, 0.05));
+            border: 1px solid rgba(76, 201, 192, 0.3);
             border-radius: 8px;
             padding: 1.25rem;
             margin-top: 1.5rem;
         }
 
         .insight-callout-title {
-            color: #4ECDC4;
+            color: #4CC9C0;
             font-weight: 600;
             font-size: 0.9rem;
             margin-bottom: 0.5rem;
@@ -312,7 +313,7 @@
         }
 
         .insight-callout p {
-            color: #a8b2d1;
+            color: #C3D3DB;
             font-size: 0.95rem;
             margin: 0;
         }
@@ -327,19 +328,19 @@
         .stat-item {
             text-align: center;
             padding: 1rem;
-            background: rgba(78, 205, 196, 0.05);
+            background: rgba(76, 201, 192, 0.05);
             border-radius: 8px;
         }
 
         .stat-value {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #4ECDC4;
+            color: #4CC9C0;
         }
 
         .stat-label {
             font-size: 0.8rem;
-            color: #8892b0;
+            color: #C3D3DB;
             margin-top: 0.25rem;
         }
 
@@ -352,7 +353,7 @@
         }
 
         .model-card {
-            background: linear-gradient(135deg, #112240 0%, #1a365d 100%);
+            background: linear-gradient(135deg, #0C2939 0%, #0C2939 100%);
             border-radius: 12px;
             padding: 1.5rem;
             text-align: center;
@@ -364,19 +365,19 @@
             transform: translateY(-3px);
         }
 
-        .model-card:nth-child(1) { border-color: #4ECDC4; }
-        .model-card:nth-child(2) { border-color: #9B59B6; }
+        .model-card:nth-child(1) { border-color: #4CC9C0; }
+        .model-card:nth-child(2) { border-color: #4CC9C0; }
         .model-card:nth-child(3) { border-color: #F39C12; }
         .model-card:nth-child(4) { border-color: #FF6B6B; }
         .model-card:nth-child(5) { border-color: #3498DB; }
 
         .model-card.winner {
-            border-color: #4ECDC4;
-            background: linear-gradient(135deg, rgba(78, 205, 196, 0.15), rgba(68, 160, 141, 0.1));
+            border-color: #4CC9C0;
+            background: linear-gradient(135deg, rgba(76, 201, 192, 0.15), rgba(76, 201, 192, 0.1));
         }
 
         .model-name {
-            color: #e6f1ff;
+            color: #F5FAFA;
             font-weight: 600;
             margin-bottom: 0.5rem;
             font-size: 0.95rem;
@@ -385,11 +386,11 @@
         .model-score {
             font-size: 1.75rem;
             font-weight: 700;
-            color: #4ECDC4;
+            color: #4CC9C0;
         }
 
         .model-label {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.8rem;
         }
 
@@ -402,10 +403,10 @@
         }
 
         .prediction-card {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             padding: 1.5rem;
-            border-left: 4px solid #4ECDC4;
+            border-left: 4px solid #4CC9C0;
             transition: transform 0.3s ease;
         }
 
@@ -413,31 +414,31 @@
             transform: translateY(-3px);
         }
 
-        .prediction-card:nth-child(2) { border-color: #9B59B6; }
+        .prediction-card:nth-child(2) { border-color: #4CC9C0; }
         .prediction-card:nth-child(3) { border-color: #F39C12; }
         .prediction-card:nth-child(4) { border-color: #FF6B6B; }
 
         .prediction-title {
-            color: #e6f1ff;
+            color: #F5FAFA;
             font-weight: 600;
             margin-bottom: 0.75rem;
         }
 
         .prediction-details {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             line-height: 1.6;
         }
 
         .prediction-price {
-            color: #4ECDC4;
+            color: #4CC9C0;
             font-size: 1.5rem;
             font-weight: 700;
         }
 
         .prediction-perperson {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.85rem;
         }
 
@@ -445,16 +446,16 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            color: #9B59B6;
+            color: #4CC9C0;
             text-decoration: none;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-size: 0.9rem;
             padding: 1rem 2rem;
             transition: color 0.3s ease;
         }
 
         .back-link:hover {
-            color: #a855f7;
+            color: #4CC9C0;
         }
 
         .back-link svg {
@@ -514,8 +515,9 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../../css/case-study.css">
 </head>
-<body>
+<body class="case-study">
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="../../index.html" class="nav-logo">
@@ -543,9 +545,9 @@
             <p class="project-hero-subtitle">
                 A machine learning model that predicts cruise vacation prices based on destination,
                 cruise line, cabin type, duration, and booking timing. Trained on 5,000 cruise records
-                with 93.5% accuracy.
+                with an R&sup2; of 0.935.
             </p>
-            <div class="accuracy-badge">93.5% Prediction Accuracy (R2 Score: 0.935)</div>
+            <div class="accuracy-badge">R&sup2; Score: 0.935 (explains 93.5% of price variance)</div>
             <div class="project-tech-stack">
                 <span class="tech-badge">Python</span>
                 <span class="tech-badge">Scikit-learn</span>
@@ -733,8 +735,8 @@
 
                     <div class="stat-grid">
                         <div class="stat-item">
-                            <div class="stat-value">93.5%</div>
-                            <div class="stat-label">Accuracy</div>
+                            <div class="stat-value">0.935</div>
+                            <div class="stat-label">R&sup2; Score</div>
                         </div>
                         <div class="stat-item">
                             <div class="stat-value">$4,209</div>
@@ -1031,5 +1033,7 @@
             if (e.key === 'Escape') closeLightbox();
         });
     </script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/flow.js"></script>
 </body>
 </html>

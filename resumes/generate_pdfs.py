@@ -1,3 +1,4 @@
+# OUTDATED (Dec 2026): replaced by build.ps1, which builds from the .md files. Do not run.
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch

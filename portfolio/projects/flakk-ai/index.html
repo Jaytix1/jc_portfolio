@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <style>
         /* Project Page Specific Styles */
         .project-hero {
@@ -15,7 +16,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0a0e14 0%, #0d1117 50%, #161b22 100%);
+            background: linear-gradient(135deg, #0B1C2C 0%, #0C2939 50%, #0C2939 100%);
             position: relative;
             overflow: hidden;
             padding: 120px 20px 80px;
@@ -29,8 +30,8 @@
             right: 0;
             bottom: 0;
             background:
-                radial-gradient(circle at 20% 80%, rgba(88, 166, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(26, 127, 232, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 80%, rgba(76, 201, 192, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 201, 192, 0.1) 0%, transparent 50%);
         }
 
         .project-hero-content {
@@ -45,8 +46,8 @@
         }
 
         .project-logo svg {
-            filter: drop-shadow(0 0 20px rgba(88, 166, 255, 0.4))
-                    drop-shadow(0 0 40px rgba(26, 127, 232, 0.2));
+            filter: drop-shadow(0 0 20px rgba(76, 201, 192, 0.4))
+                    drop-shadow(0 0 40px rgba(76, 201, 192, 0.2));
             animation: logoFloat 4s ease-in-out infinite;
         }
 
@@ -56,8 +57,8 @@
         }
 
         .project-hero-label {
-            color: #58a6ff;
-            font-family: 'IBM Plex Mono', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             text-transform: uppercase;
@@ -66,10 +67,10 @@
 
         .project-hero-title {
             font-size: clamp(2.5rem, 5vw, 4rem);
-            color: #e6edf3;
+            color: #F5FAFA;
             margin-bottom: 1.5rem;
             line-height: 1.2;
-            background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 50%, #1a7fe8 100%);
+            background: linear-gradient(135deg, #F5FAFA 0%, #4CC9C0 50%, #4CC9C0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -77,7 +78,7 @@
 
         .project-hero-subtitle {
             font-size: 1.25rem;
-            color: #8b949e;
+            color: #C3D3DB;
             max-width: 700px;
             margin: 0 auto 2rem;
             line-height: 1.6;
@@ -92,13 +93,13 @@
         }
 
         .tech-badge {
-            background: rgba(88, 166, 255, 0.1);
-            color: #58a6ff;
+            background: rgba(76, 201, 192, 0.1);
+            color: #4CC9C0;
             padding: 0.5rem 1rem;
             border-radius: 25px;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
             font-size: 0.85rem;
-            border: 1px solid rgba(88, 166, 255, 0.3);
+            border: 1px solid rgba(76, 201, 192, 0.3);
         }
 
         .project-content {
@@ -121,7 +122,7 @@
         .process-number {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #58a6ff, #1a7fe8);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -134,18 +135,18 @@
 
         .process-title {
             font-size: 1.75rem;
-            color: #e6edf3;
+            color: #F5FAFA;
         }
 
         .process-content {
-            background: #0d1117;
+            background: #0C2939;
             border-radius: 12px;
             padding: 2rem;
-            border-left: 4px solid #58a6ff;
+            border-left: 4px solid #4CC9C0;
         }
 
         .process-content p {
-            color: #8b949e;
+            color: #C3D3DB;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
@@ -155,15 +156,15 @@
         }
 
         .highlight-box {
-            background: rgba(88, 166, 255, 0.1);
-            border: 1px solid rgba(88, 166, 255, 0.3);
+            background: rgba(76, 201, 192, 0.1);
+            border: 1px solid rgba(76, 201, 192, 0.3);
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
         }
 
         .highlight-box h4 {
-            color: #58a6ff;
+            color: #4CC9C0;
             margin-bottom: 0.75rem;
             font-size: 1rem;
         }
@@ -175,7 +176,7 @@
         }
 
         .highlight-box li {
-            color: #a8b2d1;
+            color: #C3D3DB;
             padding: 0.5rem 0;
             padding-left: 1.5rem;
             position: relative;
@@ -185,28 +186,28 @@
             content: '>';
             position: absolute;
             left: 0;
-            color: #58a6ff;
-            font-family: 'IBM Plex Mono', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
         }
 
         .code-block {
-            background: #0a0e14;
+            background: #0B1C2C;
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
             overflow-x: auto;
-            border: 1px solid #30363d;
+            border: 1px solid #2B5A70;
         }
 
         .code-block pre {
             margin: 0;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: Consolas, 'Courier New', monospace;
             font-size: 0.85rem;
-            color: #a8b2d1;
+            color: #C3D3DB;
         }
 
         .code-block .comment {
-            color: #6e7681;
+            color: #9DB5C0;
         }
 
         .code-block .keyword {
@@ -227,7 +228,7 @@
         }
 
         .viz-gallery-title {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 1.5rem;
             margin-bottom: 1.5rem;
             text-align: center;
@@ -240,18 +241,18 @@
         }
 
         .viz-card {
-            background: #161b22;
+            background: #0C2939;
             border-radius: 12px;
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
-            border: 1px solid #30363d;
+            border: 1px solid #2B5A70;
         }
 
         .viz-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(88, 166, 255, 0.15);
-            border-color: #58a6ff;
+            box-shadow: 0 20px 40px rgba(76, 201, 192, 0.15);
+            border-color: #4CC9C0;
         }
 
         .viz-card img {
@@ -265,24 +266,24 @@
         }
 
         .viz-card-title {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
         }
 
         .viz-card-desc {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 0.9rem;
             line-height: 1.5;
         }
 
         /* Featured Screenshot */
         .featured-viz {
-            background: #161b22;
+            background: #0C2939;
             border-radius: 16px;
             padding: 2rem;
             margin: 3rem 0;
-            border: 1px solid #30363d;
+            border: 1px solid #2B5A70;
         }
 
         .featured-viz img {
@@ -294,7 +295,7 @@
         .featured-viz-caption {
             text-align: center;
             margin-top: 1.5rem;
-            color: #8b949e;
+            color: #C3D3DB;
             font-style: italic;
         }
 
@@ -307,15 +308,15 @@
         }
 
         .feature-card {
-            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            background: linear-gradient(135deg, #0C2939 0%, #0C2939 100%);
             border-radius: 12px;
             padding: 1.5rem;
             border-top: 3px solid;
-            border: 1px solid #30363d;
+            border: 1px solid #2B5A70;
         }
 
         .feature-card:nth-child(1) { border-top-color: #f85149; }
-        .feature-card:nth-child(2) { border-top-color: #58a6ff; }
+        .feature-card:nth-child(2) { border-top-color: #4CC9C0; }
         .feature-card:nth-child(3) { border-top-color: #d29922; }
         .feature-card:nth-child(4) { border-top-color: #3fb950; }
 
@@ -325,13 +326,13 @@
         }
 
         .feature-title {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 1.1rem;
             margin-bottom: 0.75rem;
         }
 
         .feature-text {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 0.95rem;
             line-height: 1.6;
         }
@@ -345,14 +346,14 @@
             gap: 1rem;
             margin: 2rem 0;
             padding: 2rem;
-            background: #0a0e14;
+            background: #0B1C2C;
             border-radius: 12px;
-            border: 1px solid #30363d;
+            border: 1px solid #2B5A70;
         }
 
         .arch-box {
-            background: #161b22;
-            border: 1px solid #30363d;
+            background: #0C2939;
+            border: 1px solid #2B5A70;
             border-radius: 8px;
             padding: 1rem 1.5rem;
             text-align: center;
@@ -360,24 +361,24 @@
         }
 
         .arch-box.highlight {
-            border-color: #58a6ff;
-            background: rgba(88, 166, 255, 0.1);
+            border-color: #4CC9C0;
+            background: rgba(76, 201, 192, 0.1);
         }
 
         .arch-box-title {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 0.9rem;
             font-weight: 600;
             margin-bottom: 0.25rem;
         }
 
         .arch-box-subtitle {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 0.75rem;
         }
 
         .arch-arrow {
-            color: #58a6ff;
+            color: #4CC9C0;
             font-size: 1.5rem;
         }
 
@@ -386,16 +387,16 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            color: #58a6ff;
+            color: #4CC9C0;
             text-decoration: none;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
             font-size: 0.9rem;
             padding: 1rem 2rem;
             transition: color 0.3s ease;
         }
 
         .back-link:hover {
-            color: #79b8ff;
+            color: #4CC9C0;
         }
 
         .back-link svg {
@@ -446,7 +447,7 @@
         }
 
         .lightbox-close:hover {
-            color: #58a6ff;
+            color: #4CC9C0;
         }
 
         /* Phase Divider */
@@ -455,9 +456,9 @@
             padding: 4rem 2rem;
             margin: 3rem 0;
             position: relative;
-            background: linear-gradient(135deg, rgba(88, 166, 255, 0.05) 0%, rgba(26, 127, 232, 0.05) 100%);
-            border-top: 1px solid rgba(88, 166, 255, 0.2);
-            border-bottom: 1px solid rgba(88, 166, 255, 0.2);
+            background: linear-gradient(135deg, rgba(76, 201, 192, 0.05) 0%, rgba(76, 201, 192, 0.05) 100%);
+            border-top: 1px solid rgba(76, 201, 192, 0.2);
+            border-bottom: 1px solid rgba(76, 201, 192, 0.2);
             border-radius: 16px;
         }
 
@@ -469,13 +470,13 @@
             transform: translateX(-50%);
             width: 100px;
             height: 3px;
-            background: linear-gradient(90deg, #58a6ff, #1a7fe8);
+            background: linear-gradient(90deg, #4CC9C0, #4CC9C0);
             border-radius: 2px;
         }
 
         .phase-label {
-            font-family: 'IBM Plex Mono', monospace;
-            color: #58a6ff;
+            font-family: inherit;
+            color: #4CC9C0;
             font-size: 0.85rem;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -484,7 +485,7 @@
 
         .phase-title {
             font-size: clamp(1.8rem, 3vw, 2.5rem);
-            background: linear-gradient(135deg, #58a6ff, #1a7fe8);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -492,7 +493,7 @@
         }
 
         .phase-subtitle {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 1.1rem;
             max-width: 600px;
             margin: 0 auto;
@@ -501,8 +502,8 @@
 
         /* Platform Architecture Diagram */
         .platform-architecture {
-            background: #0a0e14;
-            border: 1px solid #30363d;
+            background: #0B1C2C;
+            border: 1px solid #2B5A70;
             border-radius: 16px;
             padding: 2.5rem;
             margin: 2rem 0;
@@ -523,9 +524,9 @@
         }
 
         .layer-label {
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
             font-size: 0.7rem;
-            color: #6e7681;
+            color: #9DB5C0;
             text-transform: uppercase;
             letter-spacing: 1px;
             width: 80px;
@@ -541,8 +542,8 @@
 
         .layer-box {
             flex: 1;
-            background: #161b22;
-            border: 1px solid #30363d;
+            background: #0C2939;
+            border: 1px solid #2B5A70;
             border-radius: 8px;
             padding: 0.75rem 1rem;
             text-align: center;
@@ -550,55 +551,55 @@
         }
 
         .layer-box:hover {
-            border-color: #58a6ff;
+            border-color: #4CC9C0;
             transform: translateY(-2px);
         }
 
         .layer-box.primary {
-            border-color: #58a6ff;
-            background: rgba(88, 166, 255, 0.08);
+            border-color: #4CC9C0;
+            background: rgba(76, 201, 192, 0.08);
         }
 
         .layer-box.accent {
-            border-color: #1a7fe8;
-            background: rgba(26, 127, 232, 0.08);
+            border-color: #4CC9C0;
+            background: rgba(76, 201, 192, 0.08);
         }
 
         .layer-box-title {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 0.85rem;
             font-weight: 600;
         }
 
         .layer-box-sub {
-            color: #6e7681;
+            color: #9DB5C0;
             font-size: 0.7rem;
             margin-top: 0.2rem;
         }
 
         .layer-connector {
             text-align: center;
-            color: #30363d;
+            color: #2B5A70;
             font-size: 1.2rem;
             padding: 0 0 0 90px;
         }
 
         /* Terminal Block */
         .terminal-block {
-            background: #0a0e14;
-            border: 1px solid #30363d;
+            background: #0B1C2C;
+            border: 1px solid #2B5A70;
             border-radius: 12px;
             overflow: hidden;
             margin: 1.5rem 0;
         }
 
         .terminal-header {
-            background: #161b22;
+            background: #0C2939;
             padding: 0.6rem 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            border-bottom: 1px solid #30363d;
+            border-bottom: 1px solid #2B5A70;
         }
 
         .terminal-dot {
@@ -612,15 +613,15 @@
         .terminal-dot.green { background: #3fb950; }
 
         .terminal-title {
-            color: #6e7681;
-            font-family: 'IBM Plex Mono', monospace;
+            color: #9DB5C0;
+            font-family: Consolas, 'Courier New', monospace;
             font-size: 0.75rem;
             margin-left: 0.5rem;
         }
 
         .terminal-body {
             padding: 1.25rem;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: Consolas, 'Courier New', monospace;
             font-size: 0.8rem;
             line-height: 1.8;
         }
@@ -630,15 +631,15 @@
         }
 
         .terminal-body .command {
-            color: #e6edf3;
+            color: #F5FAFA;
         }
 
         .terminal-body .output {
-            color: #8b949e;
+            color: #C3D3DB;
         }
 
         .terminal-body .highlight-text {
-            color: #58a6ff;
+            color: #4CC9C0;
         }
 
         .terminal-body .success {
@@ -681,8 +682,9 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../../css/case-study.css">
 </head>
-<body>
+<body class="case-study">
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
@@ -1454,5 +1456,7 @@ OLLAMA_URL = <span class="string">"http://localhost:11434"</span>
             if (e.key === 'Escape') closeLightbox();
         });
     </script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/flow.js"></script>
 </body>
 </html>

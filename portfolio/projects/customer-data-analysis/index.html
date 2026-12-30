@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <style>
         /* Project Page Specific Styles */
         .project-hero {
@@ -15,7 +16,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+            background: linear-gradient(135deg, #0B1C2C 0%, #0C2939 50%, #0C2939 100%);
             position: relative;
             overflow: hidden;
             padding: 120px 20px 80px;
@@ -29,7 +30,7 @@
             right: 0;
             bottom: 0;
             background:
-                radial-gradient(circle at 20% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(76, 201, 192, 0.1) 0%, transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
         }
 
@@ -41,8 +42,8 @@
         }
 
         .project-hero-label {
-            color: #4ECDC4;
-            font-family: 'Fira Code', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             text-transform: uppercase;
@@ -51,14 +52,14 @@
 
         .project-hero-title {
             font-size: clamp(2.5rem, 5vw, 4rem);
-            color: #e6f1ff;
+            color: #F5FAFA;
             margin-bottom: 1.5rem;
             line-height: 1.2;
         }
 
         .project-hero-subtitle {
             font-size: 1.25rem;
-            color: #8892b0;
+            color: #C3D3DB;
             max-width: 700px;
             margin: 0 auto 2rem;
             line-height: 1.6;
@@ -73,13 +74,13 @@
         }
 
         .tech-badge {
-            background: rgba(78, 205, 196, 0.1);
-            color: #4ECDC4;
+            background: rgba(76, 201, 192, 0.1);
+            color: #4CC9C0;
             padding: 0.5rem 1rem;
             border-radius: 25px;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-size: 0.85rem;
-            border: 1px solid rgba(78, 205, 196, 0.3);
+            border: 1px solid rgba(76, 201, 192, 0.3);
         }
 
         .project-content {
@@ -102,7 +103,7 @@
         .process-number {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -115,18 +116,18 @@
 
         .process-title {
             font-size: 1.75rem;
-            color: #e6f1ff;
+            color: #F5FAFA;
         }
 
         .process-content {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             padding: 2rem;
-            border-left: 4px solid #4ECDC4;
+            border-left: 4px solid #4CC9C0;
         }
 
         .process-content p {
-            color: #8892b0;
+            color: #C3D3DB;
             line-height: 1.8;
             margin-bottom: 1rem;
         }
@@ -136,15 +137,15 @@
         }
 
         .highlight-box {
-            background: rgba(78, 205, 196, 0.1);
-            border: 1px solid rgba(78, 205, 196, 0.3);
+            background: rgba(76, 201, 192, 0.1);
+            border: 1px solid rgba(76, 201, 192, 0.3);
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
         }
 
         .highlight-box h4 {
-            color: #4ECDC4;
+            color: #4CC9C0;
             margin-bottom: 0.75rem;
             font-size: 1rem;
         }
@@ -156,7 +157,7 @@
         }
 
         .highlight-box li {
-            color: #a8b2d1;
+            color: #C3D3DB;
             padding: 0.5rem 0;
             padding-left: 1.5rem;
             position: relative;
@@ -166,12 +167,12 @@
             content: '>';
             position: absolute;
             left: 0;
-            color: #4ECDC4;
-            font-family: 'Fira Code', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
         }
 
         .code-block {
-            background: #0a192f;
+            background: #0B1C2C;
             border-radius: 8px;
             padding: 1.5rem;
             margin: 1.5rem 0;
@@ -180,13 +181,13 @@
 
         .code-block pre {
             margin: 0;
-            font-family: 'Fira Code', monospace;
+            font-family: Consolas, 'Courier New', monospace;
             font-size: 0.85rem;
-            color: #a8b2d1;
+            color: #C3D3DB;
         }
 
         .code-block .comment {
-            color: #5c6b7a;
+            color: #9DB5C0;
         }
 
         .code-block .keyword {
@@ -207,7 +208,7 @@
         }
 
         .viz-gallery-title {
-            color: #e6f1ff;
+            color: #F5FAFA;
             font-size: 1.5rem;
             margin-bottom: 1.5rem;
             text-align: center;
@@ -220,7 +221,7 @@
         }
 
         .viz-card {
-            background: #112240;
+            background: #0C2939;
             border-radius: 12px;
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -243,20 +244,20 @@
         }
 
         .viz-card-title {
-            color: #e6f1ff;
+            color: #F5FAFA;
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
         }
 
         .viz-card-desc {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.9rem;
             line-height: 1.5;
         }
 
         /* Featured Dashboard */
         .featured-viz {
-            background: #112240;
+            background: #0C2939;
             border-radius: 16px;
             padding: 2rem;
             margin: 3rem 0;
@@ -271,7 +272,7 @@
         .featured-viz-caption {
             text-align: center;
             margin-top: 1.5rem;
-            color: #8892b0;
+            color: #C3D3DB;
             font-style: italic;
         }
 
@@ -284,16 +285,16 @@
         }
 
         .insight-card {
-            background: linear-gradient(135deg, #112240 0%, #1a365d 100%);
+            background: linear-gradient(135deg, #0C2939 0%, #0C2939 100%);
             border-radius: 12px;
             padding: 1.5rem;
             border-top: 3px solid;
         }
 
-        .insight-card:nth-child(1) { border-color: #4ECDC4; }
+        .insight-card:nth-child(1) { border-color: #4CC9C0; }
         .insight-card:nth-child(2) { border-color: #FF6B6B; }
         .insight-card:nth-child(3) { border-color: #F39C12; }
-        .insight-card:nth-child(4) { border-color: #9B59B6; }
+        .insight-card:nth-child(4) { border-color: #CDA6E0; }
 
         .insight-icon {
             font-size: 2rem;
@@ -301,13 +302,13 @@
         }
 
         .insight-title {
-            color: #e6f1ff;
+            color: #F5FAFA;
             font-size: 1.1rem;
             margin-bottom: 0.75rem;
         }
 
         .insight-text {
-            color: #8892b0;
+            color: #C3D3DB;
             font-size: 0.95rem;
             line-height: 1.6;
         }
@@ -323,12 +324,12 @@
         .segments-table td {
             padding: 1rem;
             text-align: left;
-            border-bottom: 1px solid #233554;
+            border-bottom: 1px solid #2B5A70;
         }
 
         .segments-table th {
-            background: #0a192f;
-            color: #4ECDC4;
+            background: #0B1C2C;
+            color: #4CC9C0;
             font-weight: 600;
             font-size: 0.9rem;
             text-transform: uppercase;
@@ -336,11 +337,11 @@
         }
 
         .segments-table td {
-            color: #a8b2d1;
+            color: #C3D3DB;
         }
 
         .segments-table tr:hover td {
-            background: rgba(78, 205, 196, 0.05);
+            background: rgba(76, 201, 192, 0.05);
         }
 
         .segment-badge {
@@ -351,27 +352,27 @@
             font-weight: 500;
         }
 
-        .segment-premium { background: rgba(78, 205, 196, 0.2); color: #4ECDC4; }
-        .segment-careful { background: rgba(233, 30, 99, 0.2); color: #E91E63; }
+        .segment-premium { background: rgba(76, 201, 192, 0.2); color: #4CC9C0; }
+        .segment-careful { background: rgba(233, 30, 99, 0.2); color: #FF8FB3; }
         .segment-standard { background: rgba(243, 156, 18, 0.2); color: #F39C12; }
         .segment-budget { background: rgba(255, 107, 107, 0.2); color: #FF6B6B; }
-        .segment-conservative { background: rgba(155, 89, 182, 0.2); color: #9B59B6; }
+        .segment-conservative { background: rgba(76, 201, 192, 0.2); color: #CDA6E0; }
 
         /* Back Link */
         .back-link {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            color: #4ECDC4;
+            color: #4CC9C0;
             text-decoration: none;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-size: 0.9rem;
             padding: 1rem 2rem;
             transition: color 0.3s ease;
         }
 
         .back-link:hover {
-            color: #64ffda;
+            color: #4CC9C0;
         }
 
         .back-link svg {
@@ -422,7 +423,7 @@
         }
 
         .lightbox-close:hover {
-            color: #4ECDC4;
+            color: #4CC9C0;
         }
 
         /* Responsive */
@@ -450,8 +451,9 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../../css/case-study.css">
 </head>
-<body>
+<body class="case-study">
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
@@ -854,5 +856,7 @@
             if (e.key === 'Escape') closeLightbox();
         });
     </script>
+    <script src="../../js/main.js"></script>
+    <script src="../../js/flow.js"></script>
 </body>
 </html>

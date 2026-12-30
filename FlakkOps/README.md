@@ -1,6 +1,6 @@
 # FlakkOps — Operational Intelligence Dashboard
 
-Built for my job as Operations Manager at Skechers USA to automate weekly shipment manifest processing, track hundreds of SKUs, detect new products before arrival, and surface AI-powered operational insights. Reduced manual data processing time by ~80%.
+Built while I was Operations Manager at Skechers USA to automate weekly shipment manifest processing, track hundreds of SKUs, detect new products before arrival, and surface AI-powered operational insights. Reduced manual data processing time by ~80%.
 
 **Live Demo:** https://jc-portfolio-1.onrender.com
 

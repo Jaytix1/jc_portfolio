@@ -7,14 +7,15 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <style>
         .project-hero {
             min-height: 60vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #020d18 0%, #041826 50%, #062235 100%);
+            background: linear-gradient(135deg, #0B1C2C 0%, #0C2939 50%, #0C2939 100%);
             position: relative;
             overflow: hidden;
             padding: 120px 20px 80px;
@@ -25,8 +26,8 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(circle at 20% 80%, rgba(0, 168, 204, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(0, 120, 180, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 80%, rgba(76, 201, 192, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 201, 192, 0.1) 0%, transparent 50%);
         }
 
         .project-hero-content {
@@ -37,8 +38,8 @@
         }
 
         .project-hero-label {
-            color: #00c8e0;
-            font-family: 'IBM Plex Mono', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
             font-size: 0.9rem;
             margin-bottom: 1rem;
             text-transform: uppercase;
@@ -49,7 +50,7 @@
             font-size: clamp(2.5rem, 5vw, 4rem);
             margin-bottom: 1.5rem;
             line-height: 1.2;
-            background: linear-gradient(135deg, #e6edf3 0%, #00c8e0 50%, #0090cc 100%);
+            background: linear-gradient(135deg, #F5FAFA 0%, #4CC9C0 50%, #4CC9C0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -57,7 +58,7 @@
 
         .project-hero-subtitle {
             font-size: 1.2rem;
-            color: #8b949e;
+            color: #C3D3DB;
             line-height: 1.7;
             margin-bottom: 2rem;
             max-width: 700px;
@@ -77,7 +78,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: linear-gradient(135deg, #0090cc, #00c8e0);
+            background: linear-gradient(135deg, #4CC9C0, #4CC9C0);
             color: white;
             padding: 0.85rem 2rem;
             border-radius: 8px;
@@ -85,12 +86,12 @@
             font-weight: 600;
             font-size: 1rem;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 168, 204, 0.3);
+            box-shadow: 0 4px 20px rgba(76, 201, 192, 0.3);
         }
 
         .btn-demo:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 168, 204, 0.45);
+            box-shadow: 0 8px 30px rgba(76, 201, 192, 0.45);
         }
 
         .btn-source {
@@ -98,7 +99,7 @@
             align-items: center;
             gap: 0.5rem;
             background: transparent;
-            color: #e6edf3;
+            color: #F5FAFA;
             padding: 0.85rem 2rem;
             border-radius: 8px;
             text-decoration: none;
@@ -109,8 +110,8 @@
         }
 
         .btn-source:hover {
-            border-color: #00c8e0;
-            color: #00c8e0;
+            border-color: #4CC9C0;
+            color: #4CC9C0;
             transform: translateY(-2px);
         }
 
@@ -122,18 +123,18 @@
         }
 
         .hero-tag {
-            background: rgba(0, 168, 204, 0.12);
-            color: #00c8e0;
-            border: 1px solid rgba(0, 168, 204, 0.25);
+            background: rgba(76, 201, 192, 0.12);
+            color: #4CC9C0;
+            border: 1px solid rgba(76, 201, 192, 0.25);
             padding: 0.35rem 0.9rem;
             border-radius: 20px;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
             font-size: 0.82rem;
         }
 
         /* Stats bar */
         .stats-bar {
-            background: linear-gradient(135deg, #0090cc 0%, #00c8e0 100%);
+            background: linear-gradient(135deg, #4CC9C0 0%, #4CC9C0 100%);
             padding: 2.5rem 2rem;
         }
 
@@ -170,7 +171,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            color: #00c8e0;
+            color: #4CC9C0;
             text-decoration: none;
             font-size: 0.95rem;
             margin-bottom: 3rem;
@@ -185,7 +186,7 @@
 
         .cs-section h2 {
             font-size: 1.8rem;
-            color: #e6edf3;
+            color: #F5FAFA;
             margin-bottom: 1.5rem;
             display: flex;
             align-items: center;
@@ -193,19 +194,19 @@
         }
 
         .cs-num {
-            color: #00c8e0;
-            font-family: 'IBM Plex Mono', monospace;
+            color: #4CC9C0;
+            font-family: inherit;
             font-size: 1rem;
         }
 
         .cs-section p {
-            color: #8b949e;
+            color: #C3D3DB;
             line-height: 1.85;
             margin-bottom: 1.1rem;
         }
 
         .cs-section ul {
-            color: #8b949e;
+            color: #C3D3DB;
             padding-left: 1.5rem;
             margin-bottom: 1rem;
         }
@@ -216,15 +217,15 @@
         }
 
         .highlight-box {
-            background: linear-gradient(135deg, rgba(0, 168, 204, 0.08), rgba(0, 120, 180, 0.05));
-            border-left: 4px solid #00c8e0;
+            background: linear-gradient(135deg, rgba(76, 201, 192, 0.08), rgba(76, 201, 192, 0.05));
+            border-left: 4px solid #4CC9C0;
             padding: 1.5rem;
             margin: 2rem 0;
             border-radius: 0 8px 8px 0;
         }
 
         .highlight-box p {
-            color: #c9d1d9;
+            color: #C3D3DB;
             margin: 0;
             font-size: 1.05rem;
         }
@@ -244,17 +245,17 @@
         }
 
         .feature-card {
-            background: rgba(4, 24, 38, 0.9);
-            border: 1px solid rgba(0, 168, 204, 0.18);
+            background: #0C2939;
+            border: 1px solid rgba(76, 201, 192, 0.18);
             border-radius: 12px;
             padding: 1.5rem;
             transition: all 0.3s ease;
         }
 
         .feature-card:hover {
-            border-color: rgba(0, 168, 204, 0.45);
+            border-color: rgba(76, 201, 192, 0.45);
             transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 168, 204, 0.12);
+            box-shadow: 0 8px 30px rgba(76, 201, 192, 0.12);
         }
 
         .feature-card .icon {
@@ -264,13 +265,13 @@
         }
 
         .feature-card h3 {
-            color: #00c8e0;
+            color: #4CC9C0;
             font-size: 1.05rem;
             margin-bottom: 0.6rem;
         }
 
         .feature-card p {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 0.93rem;
             margin: 0;
             line-height: 1.6;
@@ -284,19 +285,19 @@
         }
 
         .tech-block {
-            background: rgba(4, 24, 38, 0.9);
-            border: 1px solid rgba(0, 168, 204, 0.15);
+            background: #0C2939;
+            border: 1px solid rgba(76, 201, 192, 0.15);
             border-radius: 12px;
             padding: 1.5rem;
         }
 
         .tech-block h3 {
-            color: #00c8e0;
+            color: #4CC9C0;
             font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 1rem;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
         }
 
         .tag-list {
@@ -306,29 +307,29 @@
         }
 
         .tag {
-            background: rgba(0, 168, 204, 0.12);
-            color: #00c8e0;
-            border: 1px solid rgba(0, 168, 204, 0.2);
+            background: rgba(76, 201, 192, 0.12);
+            color: #4CC9C0;
+            border: 1px solid rgba(76, 201, 192, 0.2);
             padding: 0.3rem 0.75rem;
             border-radius: 20px;
-            font-family: 'IBM Plex Mono', monospace;
+            font-family: inherit;
             font-size: 0.8rem;
         }
 
         .pipeline-diagram {
-            background: rgba(4, 24, 38, 0.9);
-            border: 1px solid rgba(0, 168, 204, 0.2);
+            background: #0C2939;
+            border: 1px solid rgba(76, 201, 192, 0.2);
             border-radius: 12px;
             padding: 2rem;
             margin: 2rem 0;
         }
 
         .pipeline-diagram h3 {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 1rem;
             margin-bottom: 1.5rem;
-            font-family: 'IBM Plex Mono', monospace;
-            color: #00c8e0;
+            font-family: inherit;
+            color: #4CC9C0;
         }
 
         .pipeline-steps {
@@ -339,17 +340,17 @@
         }
 
         .p-step {
-            background: rgba(0, 168, 204, 0.1);
-            border: 1px solid rgba(0, 168, 204, 0.25);
+            background: rgba(76, 201, 192, 0.1);
+            border: 1px solid rgba(76, 201, 192, 0.25);
             border-radius: 8px;
             padding: 0.5rem 1rem;
-            color: #c9d1d9;
+            color: #C3D3DB;
             font-size: 0.88rem;
             text-align: center;
         }
 
         .p-arrow {
-            color: #00c8e0;
+            color: #4CC9C0;
             font-size: 1.2rem;
         }
 
@@ -363,8 +364,8 @@
         .skill-item {
             text-align: center;
             padding: 1.5rem 1rem;
-            background: rgba(4, 24, 38, 0.9);
-            border: 1px solid rgba(0, 168, 204, 0.15);
+            background: #0C2939;
+            border: 1px solid rgba(76, 201, 192, 0.15);
             border-radius: 12px;
         }
 
@@ -375,13 +376,13 @@
         }
 
         .skill-item h3 {
-            color: #e6edf3;
+            color: #F5FAFA;
             font-size: 0.95rem;
             margin-bottom: 0.4rem;
         }
 
         .skill-item p {
-            color: #8b949e;
+            color: #C3D3DB;
             font-size: 0.82rem;
             margin: 0;
             line-height: 1.5;
@@ -393,8 +394,9 @@
             .pipeline-steps { flex-direction: column; align-items: flex-start; }
         }
     </style>
+    <link rel="stylesheet" href="../../css/case-study.css">
 </head>
-<body>
+<body class="case-study">
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="../../index.html" class="nav-logo">
@@ -700,8 +702,8 @@
             </p>
             <div class="highlight-box">
                 <p>
-                    <strong>Demo credentials:</strong> Email: <code style="font-family: 'IBM Plex Mono', monospace; color: #00c8e0;">demo@histacruise.com</code>
-                    &nbsp;&nbsp;Password: <code style="font-family: 'IBM Plex Mono', monospace; color: #00c8e0;">Demo1234!</code>
+                    <strong>Demo credentials:</strong> Email: <code style="font-family: Consolas, monospace; color: #4CC9C0;">demo@histacruise.com</code>
+                    &nbsp;&nbsp;Password: <code style="font-family: Consolas, monospace; color: #4CC9C0;">Demo1234!</code>
                 </p>
             </div>
             <div style="margin-top: 1.5rem;">
@@ -726,5 +728,6 @@
     </footer>
 
     <script src="../../js/main.js"></script>
+    <script src="../../js/flow.js"></script>
 </body>
 </html>

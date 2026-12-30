@@ -25,3 +25,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local leftovers
+cookies.txt
+tmpclaude-*
