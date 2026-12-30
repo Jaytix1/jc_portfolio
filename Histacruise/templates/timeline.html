@@ -257,7 +257,7 @@
                             container.innerHTML = ports.map((port, index) => `
                                 <span class="port-badge">
                                     <span class="port-number">${index + 1}</span>
-                                    ${port.port_name}, ${port.country}
+                                    ${safeText(port.port_name)}, ${safeText(port.country)}
                                 </span>
                             `).join('');
                         }
@@ -282,7 +282,7 @@
                         } else {
                             gallery.innerHTML = photos.map(photo => `
                                 <div class="photo-thumbnail ${photo.is_cover ? 'cover' : ''}">
-                                    <img src="${photo.url}" alt="${photo.original_filename}">
+                                    <img src="${safeText(photo.url)}" alt="${safeText(photo.original_filename)}">
                                 </div>
                             `).join('');
                         }

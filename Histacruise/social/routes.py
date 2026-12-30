@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
+from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify, abort
 from flask_login import login_required, current_user
 from datetime import datetime
 from werkzeug.utils import secure_filename
@@ -11,6 +11,16 @@ social_bp = Blueprint(
     url_prefix='/community',
     template_folder='../templates'
 )
+
+
+def _visible_post_or_404(post_id):
+    """Find a post, unless its author and the viewer have blocked each other."""
+    from Histacruise.app import SocialPost, is_blocked_between
+
+    post = SocialPost.query.get_or_404(post_id)
+    if is_blocked_between(current_user.id, post.user_id):
+        abort(404)
+    return post
 
 
 @social_bp.route('/')
@@ -58,6 +68,10 @@ def profile(username):
 
     user = User.query.filter_by(username=username).first_or_404()
 
+    if UserBlock.query.filter_by(blocker_id=user.id, blocked_id=current_user.id).first():
+        flash('This page is not available.', 'error')
+        return redirect(url_for('social.feed'))
+
     if not user.social_profile:
         profile = SocialProfile(user_id=user.id)
         db.session.add(profile)
@@ -65,8 +79,8 @@ def profile(username):
     else:
         profile = user.social_profile
 
-    # Compute sailing status
-    sailing_status, sailing_cruise = compute_sailing_status(user.id)
+    # The saved status shows as a badge across the site, so it only uses public cruises
+    sailing_status, sailing_cruise = compute_sailing_status(user.id, ['public'])
     if profile.sailing_status != sailing_status:
         profile.sailing_status = sailing_status
         profile.sailing_status_cruise_id = sailing_cruise.cruiseid if sailing_cruise else None
@@ -130,6 +144,10 @@ def profile(username):
             if c.visibility == 'public'
             or (c.visibility == 'followers' and i_am_friend)
         ]
+
+    # On the profile itself, use every cruise this viewer may see
+    sailing_status, sailing_cruise = compute_sailing_status(
+        user.id, {c.visibility for c in visible_cruises})
 
     total_cruises = len(visible_cruises)
     total_days = sum((c.enddate - c.begindate).days for c in visible_cruises) if visible_cruises else 0
@@ -205,7 +223,7 @@ def profile(username):
 @login_required
 def edit_profile():
     from Histacruise.app import (db, SocialProfile, CruiseHistory, app, allowed_file,
-                                  get_mimetype, sanitize_text, validate_text_field,
+                                  image_type, sanitize_text, validate_text_field,
                                   MAX_DISPLAY_NAME_LENGTH, MAX_BIO_LENGTH,
                                   MAX_HOMETOWN_LENGTH)
 
@@ -244,9 +262,13 @@ def edit_profile():
         if file and file.filename and allowed_file(file.filename):
             filename = secure_filename(file.filename)
             unique_filename = f"avatar_{current_user.id}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{filename}"
-            profile.avatar_filename = unique_filename
-            profile.avatar_data = file.read()
-            profile.avatar_mimetype = get_mimetype(filename)
+            data = file.read()
+            if image_type(data):
+                profile.avatar_filename = unique_filename
+                profile.avatar_data = data
+                profile.avatar_mimetype = image_type(data)
+            else:
+                flash("That profile photo isn't a picture, so it wasn't saved.", 'error')
 
     # Handle cover photo upload
     if 'cover' in request.files:
@@ -254,9 +276,13 @@ def edit_profile():
         if file and file.filename and allowed_file(file.filename):
             filename = secure_filename(file.filename)
             unique_filename = f"cover_{current_user.id}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{filename}"
-            profile.cover_filename = unique_filename
-            profile.cover_data = file.read()
-            profile.cover_mimetype = get_mimetype(filename)
+            data = file.read()
+            if image_type(data):
+                profile.cover_filename = unique_filename
+                profile.cover_data = data
+                profile.cover_mimetype = image_type(data)
+            else:
+                flash("That cover photo isn't a picture, so it wasn't saved.", 'error')
 
     # Handle favorite cruise
     fav_cruise_id = request.form.get('favorite_cruise_id', '')
@@ -276,15 +302,11 @@ def edit_profile():
 @login_required
 def create_post():
     from Histacruise.app import (db, SocialPost, app, allowed_file,
-                                  get_mimetype, sanitize_text, validate_text_field,
+                                  image_type, safe_next, sanitize_text, validate_text_field,
                                   MAX_POST_CONTENT_LENGTH, MAX_LOCATION_LENGTH,
                                   MAX_HASHTAGS_LENGTH)
 
-    next_url = request.form.get('next', '')
-    # Only allow relative URLs to prevent open redirect
-    if not next_url or next_url.startswith('//') or '://' in next_url:
-        next_url = None
-    fallback = next_url or url_for('social.feed')
+    fallback = safe_next(request.form.get('next')) or url_for('social.feed')
 
     content = request.form.get('content', '').strip()
 
@@ -333,9 +355,12 @@ def create_post():
         if file and file.filename and allowed_file(file.filename):
             filename = secure_filename(file.filename)
             unique_filename = f"post_{current_user.id}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{filename}"
-            image_filename = unique_filename
             image_data = file.read()
-            image_mimetype = get_mimetype(filename)
+            image_mimetype = image_type(image_data)
+            if not image_mimetype:
+                flash("That file isn't a picture, so the post wasn't shared.", 'error')
+                return redirect(fallback)
+            image_filename = unique_filename
 
     post = SocialPost(
         user_id=current_user.id,
@@ -360,7 +385,7 @@ def create_post():
 def toggle_like(post_id):
     from Histacruise.app import db, SocialPost, PostLike
 
-    post = SocialPost.query.get_or_404(post_id)
+    post = _visible_post_or_404(post_id)
 
     existing_like = PostLike.query.filter_by(
         user_id=current_user.id,
@@ -388,7 +413,7 @@ def toggle_like(post_id):
 def toggle_reaction(post_id):
     from Histacruise.app import db, SocialPost, PostReaction, REACTION_TYPES
 
-    post = SocialPost.query.get_or_404(post_id)
+    post = _visible_post_or_404(post_id)
     reaction_type = request.json.get('reaction_type', '') if request.is_json else request.form.get('reaction_type', '')
 
     if reaction_type not in REACTION_TYPES:
@@ -442,15 +467,12 @@ def toggle_reaction(post_id):
 @login_required
 def add_comment(post_id):
     from Histacruise.app import (db, SocialPost, PostComment,
-                                  sanitize_text, validate_text_field,
+                                  safe_next, sanitize_text, validate_text_field,
                                   MAX_COMMENT_LENGTH)
 
-    post = SocialPost.query.get_or_404(post_id)
+    post = _visible_post_or_404(post_id)
 
-    next_url = request.form.get('next', '')
-    if not next_url or next_url.startswith('//') or '://' in next_url:
-        next_url = None
-    fallback = next_url or url_for('social.post_detail', post_id=post_id)
+    fallback = safe_next(request.form.get('next')) or url_for('social.post_detail', post_id=post_id)
 
     content = request.form.get('content', '').strip()
 
@@ -505,8 +527,15 @@ def share_cruise(cruise_id):
         flash('You can only share your own cruises.')
         return redirect(url_for('social.feed'))
 
+    if cruise.visibility == 'private':
+        flash('This cruise is private. Edit who can see it before you share it.', 'error')
+        return redirect(url_for('history'))
+
     content = request.form.get('content', '').strip()
-    if not content:
+    if not content and cruise.visibility == 'followers':
+        # The post is public, so its text can't give away a friends-only cruise
+        content = 'Sharing one of my cruises with friends!'
+    elif not content:
         duration = (cruise.enddate - cruise.begindate).days
         content = f"Sharing my {duration}-night cruise on {cruise.ship.name} ({cruise.cruiseline.name}) in {cruise.region.name}!"
     else:
@@ -533,7 +562,7 @@ def share_cruise(cruise_id):
 def post_detail(post_id):
     from Histacruise.app import SocialPost, PostComment, REACTION_TYPES
 
-    post = SocialPost.query.get_or_404(post_id)
+    post = _visible_post_or_404(post_id)
     comments = post.comments.all()
 
     return render_template('social/post_detail.html',
@@ -546,14 +575,11 @@ def post_detail(post_id):
 @social_bp.route('/post/<int:post_id>/delete', methods=['POST'])
 @login_required
 def delete_post(post_id):
-    from Histacruise.app import db, SocialPost
+    from Histacruise.app import db, SocialPost, safe_next
 
     post = SocialPost.query.get_or_404(post_id)
 
-    next_url = request.form.get('next', '')
-    if not next_url or next_url.startswith('//') or '://' in next_url:
-        next_url = None
-    fallback = next_url or url_for('social.feed')
+    fallback = safe_next(request.form.get('next')) or url_for('social.feed')
 
     if post.user_id != current_user.id:
         flash('You can only delete your own posts.')

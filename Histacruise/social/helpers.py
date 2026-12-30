@@ -13,8 +13,8 @@ def ensure_profile_exists(user):
     return user.social_profile
 
 
-def compute_sailing_status(user_id):
-    """Compute sailing status based on cruise dates.
+def compute_sailing_status(user_id, visibilities):
+    """Compute sailing status from cruises with one of the given visibilities.
     Returns (status, cruise) tuple:
     - ('currently_sailing', cruise) if user is on a cruise right now
     - ('sailing_soon', cruise) if user has a cruise starting within 14 days
@@ -28,6 +28,7 @@ def compute_sailing_status(user_id):
     # Check currently sailing
     current = CruiseHistory.query.filter(
         CruiseHistory.user_id == user_id,
+        CruiseHistory.visibility.in_(visibilities),
         CruiseHistory.begindate <= today,
         CruiseHistory.enddate >= today
     ).first()
@@ -37,6 +38,7 @@ def compute_sailing_status(user_id):
     # Check sailing soon
     upcoming = CruiseHistory.query.filter(
         CruiseHistory.user_id == user_id,
+        CruiseHistory.visibility.in_(visibilities),
         CruiseHistory.begindate > today,
         CruiseHistory.begindate <= soon_cutoff
     ).order_by(CruiseHistory.begindate.asc()).first()

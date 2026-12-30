@@ -22,6 +22,7 @@
         </div>
 
         <form method="POST" action="{{ url_for('social.create_post') }}" enctype="multipart/form-data" class="social-create-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="next" value="{{ request.path }}">
 
             <!-- Textarea -->
@@ -359,7 +360,7 @@ function previewHashtags() {
     var html = '';
     for (var i = 0; i < tags.length; i++) {
         var t = tags[i].trim().replace(/^#+/, '');
-        if (t) html += '<span class="post-hashtag-chip">#' + t + '</span> ';
+        if (t) html += '<span class="post-hashtag-chip">#' + safeText(t) + '</span> ';
     }
     preview.innerHTML = html;
 }

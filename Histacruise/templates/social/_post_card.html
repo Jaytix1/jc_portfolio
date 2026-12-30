@@ -23,6 +23,7 @@
         </div>
         {% if post.user_id == current_user.id %}
         <form method="POST" action="{{ url_for('social.delete_post', post_id=post.id) }}" class="social-post-delete">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="next" value="{{ request.path }}">
             <button type="submit" class="social-delete-btn" onclick="return confirm('Delete this post?')" title="Delete post">&times;</button>
         </form>
@@ -64,7 +65,7 @@
     {% endif %}
 
     <!-- Shared Cruise Card -->
-    {% if post.shared_cruise %}
+    {% if post.shared_cruise and can_view_cruise(post.shared_cruise) %}
     <div class="social-shared-cruise">
         <div class="social-cruise-card">
             {% set cover = post.shared_cruise.photos|selectattr('is_cover')|first %}
@@ -158,6 +159,7 @@
 
     <!-- Quick Comment Form -->
     <form class="social-quick-comment" method="POST" action="{{ url_for('social.add_comment', post_id=post.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="next" value="{{ request.path }}">
         <input type="text" name="content" placeholder="Write a comment..." maxlength="1000" required>
         <button type="submit" class="btn-primary social-comment-submit">Post</button>

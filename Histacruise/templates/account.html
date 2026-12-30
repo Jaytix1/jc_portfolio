@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Account{% endblock %}
+
+{% block content %}
+    <h2>Account security</h2>
+    <p>Signed in as <strong>{{ current_user.username }}</strong> ({{ current_user.email }})</p>
+
+    {% if is_demo %}
+    <p>This is the shared demo account, so its password can't be changed.</p>
+    {% else %}
+    <h3>Change your password</h3>
+    <form method="POST" action="{{ url_for('change_password') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+            <label for="current_password">Current password</label>
+            <input type="password" id="current_password" name="current_password" autocomplete="current-password" required>
+        </div>
+        <div>
+            <label for="new_password">New password (at least 10 characters)</label>
+            <input type="password" id="new_password" name="new_password" minlength="10" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <div>
+            <label for="confirm_new_password">New password again</label>
+            <input type="password" id="confirm_new_password" name="confirm_new_password" minlength="10" maxlength="128" autocomplete="new-password" required>
+        </div>
+        <p>This also signs you out on your other devices.</p>
+        <button type="submit">Change password</button>
+    </form>
+
+    <h3>Sign out everywhere else</h3>
+    <form method="POST" action="{{ url_for('sign_out_others') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+            <label for="session_password">Current password</label>
+            <input type="password" id="session_password" name="current_password" autocomplete="current-password" required>
+        </div>
+        <button type="submit">Sign out other devices</button>
+    </form>
+    {% endif %}
+
+    {% if is_admin %}
+    <h3>Industry data</h3>
+    <form method="POST" action="{{ url_for('admin_run_pipeline') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Update prices, news and deals now</button>
+    </form>
+    {% endif %}
+{% endblock %}

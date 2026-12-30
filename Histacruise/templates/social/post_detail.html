@@ -47,6 +47,7 @@
 
         <!-- Comment Form -->
         <form class="social-comment-form" method="POST" action="{{ url_for('social.add_comment', post_id=post.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="social-comment-form-row">
                 {% if current_user.social_profile and current_user.social_profile.avatar_filename %}
                     <img src="{{ url_for('serve_upload', category='profile_photos', filename=current_user.social_profile.avatar_filename) }}" class="social-avatar-tiny" alt="{{ current_user.username }}">

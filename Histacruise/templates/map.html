@@ -116,9 +116,9 @@
                         fillOpacity: 0.8
                     })
                     .bindPopup(`
-                        <strong>${port.name}</strong><br>
-                        ${port.country}<br>
-                        <em>${cruise.ship}</em> (${cruise.cruiseline})<br>
+                        <strong>${safeText(port.name)}</strong><br>
+                        ${safeText(port.country)}<br>
+                        <em>${safeText(cruise.ship)}</em> (${safeText(cruise.cruiseline)})<br>
                         ${cruise.year}
                     `)
                     .addTo(map);
@@ -139,7 +139,7 @@
                     legendItems.innerHTML += `
                         <div class="legend-item">
                             <span class="legend-color" style="background: ${color};"></span>
-                            <span class="legend-label">${line}</span>
+                            <span class="legend-label">${safeText(line)}</span>
                         </div>
                     `;
                 }

@@ -119,9 +119,11 @@
                                 Edit
                             </button>
                             <form method="POST" action="{{ url_for('social.share_cruise', cruise_id=cruise.cruiseid) }}" style="margin: 0;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="submit" class="action-btn social-share-btn" onclick="return confirm('Share this cruise to the community feed?')">Share</button>
                             </form>
                             <form method="POST" action="{{ url_for('delete_cruise', cruise_id=cruise.cruiseid) }}" class="delete-form" style="margin: 0;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button type="button" class="action-btn action-danger delete-btn">Delete</button>
                             </form>
                         </div>
@@ -204,9 +206,11 @@
                         data-notes="{{ cruise.notes or '' }}"
                         data-visibility="{{ cruise.visibility or 'public' }}">Edit</button>
                     <form method="POST" action="{{ url_for('social.share_cruise', cruise_id=cruise.cruiseid) }}" style="margin: 0; background: transparent; padding: 0; flex: 1;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="action-btn social-share-btn" style="width: 100%;" onclick="return confirm('Share this cruise to the community feed?')">Share</button>
                     </form>
                     <form method="POST" action="{{ url_for('delete_cruise', cruise_id=cruise.cruiseid) }}" class="delete-form" style="margin: 0; background: transparent; padding: 0; flex: 1;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="button" class="action-btn action-danger delete-btn" style="width: 100%;">Delete</button>
                     </form>
                 </div>
@@ -230,6 +234,7 @@
             <div class="create-post-divider"></div>
 
             <form method="POST" action="{{ url_for('add_cruise') }}" enctype="multipart/form-data" class="add-cruise-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="add-cruise-columns">
                     <!-- LEFT COLUMN: Required -->
                     <div class="add-cruise-col-left">
@@ -383,6 +388,7 @@
             <div class="create-post-divider"></div>
 
             <form method="POST" id="editCruiseForm" class="add-cruise-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="add-cruise-columns">
                     <!-- LEFT COLUMN: Required -->
                     <div class="add-cruise-col-left">
@@ -646,7 +652,7 @@
                 {% for ship in ships %}
                 {
                     id: {{ ship.id }},
-                    name: "{{ ship.name }}",
+                    name: {{ ship.name|tojson }},
                     cruiseline_id: {{ ship.cruiseline_id }}
                 }{% if not loop.last %},{% endif %}
                 {% endfor %}
@@ -656,8 +662,8 @@
                 {% for port in ports %}
                 {
                     id: {{ port.id }},
-                    name: "{{ port.name }}",
-                    country: "{{ port.country }}"
+                    name: {{ port.name|tojson }},
+                    country: {{ port.country|tojson }}
                 }{% if not loop.last %},{% endif %}
                 {% endfor %}
             ];
@@ -788,7 +794,7 @@
                         dropdown.innerHTML = '<div class="port-search-no-match">No ports found</div>';
                     } else {
                         dropdown.innerHTML = matches.map(p =>
-                            '<div class="port-search-option" data-id="' + p.id + '">' + p.name + ', ' + p.country + '</div>'
+                            '<div class="port-search-option" data-id="' + p.id + '">' + safeText(p.name) + ', ' + safeText(p.country) + '</div>'
                         ).join('');
                     }
                     dropdown.style.display = 'block';
@@ -1170,7 +1176,7 @@
                         } else {
                             gallery.innerHTML = photos.map(photo => `
                                 <div class="photo-thumbnail ${photo.is_cover ? 'cover' : ''}" data-photo-id="${photo.id}">
-                                    <img src="${photo.url}" alt="${photo.original_filename}" onerror="this.parentElement.innerHTML='<span class=\\'photo-error\\'>Image not found</span>'">
+                                    <img src="${safeText(photo.url)}" alt="${safeText(photo.original_filename)}" onerror="this.parentElement.innerHTML='<span class=\\'photo-error\\'>Image not found</span>'">
                                     <div class="photo-actions">
                                         ${!photo.is_cover ? `<button type="button" class="set-cover-btn" data-photo-id="${photo.id}">Set Cover</button>` : '<span class="cover-label">Cover</span>'}
                                         <button type="button" class="delete-photo-btn" data-photo-id="${photo.id}">Delete</button>
@@ -1396,7 +1402,7 @@
                             container.innerHTML = ports.map((port, index) => `
                                 <span class="port-badge">
                                     <span class="port-number">${index + 1}</span>
-                                    ${port.port_name}, ${port.country}
+                                    ${safeText(port.port_name)}, ${safeText(port.country)}
                                 </span>
                             `).join('');
                         }
@@ -1436,7 +1442,7 @@
                         } else {
                             gallery.innerHTML = photos.map(photo => `
                                 <div class="photo-thumbnail ${photo.is_cover ? 'cover' : ''}" data-photo-id="${photo.id}">
-                                    <img src="${photo.url}" alt="${photo.original_filename}" onerror="this.parentElement.innerHTML='<span class=\\'photo-error\\'>Image not found</span>'">
+                                    <img src="${safeText(photo.url)}" alt="${safeText(photo.original_filename)}" onerror="this.parentElement.innerHTML='<span class=\\'photo-error\\'>Image not found</span>'">
                                     <div class="photo-actions">
                                         ${!photo.is_cover ? `<button class="set-cover-btn" data-photo-id="${photo.id}">Set Cover</button>` : '<span class="cover-label">Cover</span>'}
                                         <button class="delete-photo-btn" data-photo-id="${photo.id}">Delete</button>

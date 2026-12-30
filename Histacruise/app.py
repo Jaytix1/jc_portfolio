@@ -1,19 +1,26 @@
-from flask import Flask, render_template, redirect, url_for, flash, request, jsonify, make_response
+from flask import Flask, render_template, redirect, url_for, flash, request, jsonify, make_response, session, abort
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+from werkzeug.middleware.proxy_fix import ProxyFix
+from flask_wtf.csrf import CSRFProtect, CSRFError
+from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta
 from functools import wraps
 import os
-import re
+import hmac
 import sys
 
 # Fix dual-module issue: when running as __main__, register as Histacruise.app
 # so that 'from Histacruise.app import db' returns the same module instance.
 if __name__ == '__main__':
     sys.modules['Histacruise.app'] = sys.modules['__main__']
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from security import (AttemptLimiter, email_error, image_type, keyed_hash, load_secret_key,
+                      password_error, safe_next, username_error)
 
 app = Flask(__name__)
 
@@ -241,18 +248,11 @@ def validate_text_field(value, field_name, max_length):
 
 
 def sanitize_text(text):
-    """Basic text sanitization to prevent XSS."""
-    if text is None:
-        return None
-    # Remove any script tags and dangerous patterns
-    text = re.sub(r'<script[^>]*>.*?</script>', '', text, flags=re.IGNORECASE | re.DOTALL)
-    text = re.sub(r'javascript:', '', text, flags=re.IGNORECASE)
-    text = re.sub(r'on\w+\s*=', '', text, flags=re.IGNORECASE)
-    return text.strip()
+    """Trim text. Pages escape it when they show it, so nothing else is removed here."""
+    return None if text is None else text.strip()
 
 # Use absolute path for database to ensure consistency
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-fallback-key')
 _db_url = os.environ.get('DATABASE_URL', f'sqlite:///{os.path.join(basedir, "instance", "histacruise.db")}')
 # SQLAlchemy requires postgresql:// not postgres:// (Supabase/Render may give postgres://)
 if _db_url.startswith('postgres://'):
@@ -265,8 +265,29 @@ app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
     'pool_size': 3,          # keep pool small for Supabase free tier connection limits
     'max_overflow': 2,
     'pool_timeout': 30,
-    'connect_args': {'connect_timeout': 10},
 }
+if _db_url.startswith('postgresql'):
+    app.config['SQLALCHEMY_ENGINE_OPTIONS']['connect_args'] = {'connect_timeout': 10}
+
+# ============== ACCOUNT SECURITY ==============
+
+ON_RENDER = bool(os.environ.get('RENDER'))
+HOSTED = ON_RENDER or not _db_url.startswith('sqlite')
+app.config.update(
+    SECRET_KEY=load_secret_key(os.path.join(basedir, 'instance'), HOSTED),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE='Lax',
+    SESSION_COOKIE_SECURE=HOSTED,
+    WTF_CSRF_TIME_LIMIT=None,  # a form stays valid for as long as the session does
+)
+if ON_RENDER:
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+csrf = CSRFProtect(app)
+
+# Usernames that may run the data pipeline, separated by commas. Nobody by default.
+ADMIN_USERNAMES = {name.strip() for name in os.environ.get('ADMIN_USERNAMES', '').split(',') if name.strip()}
+# These accounts have a public password, so visitors can't change it.
+DEMO_EMAILS = {'demo@histacruise.com', 'sailor@histacruise.com'}
 
 # Photo upload configuration
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
@@ -282,10 +303,6 @@ MIMETYPE_MAP = {
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-
-def get_mimetype(filename):
-    ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
-    return MIMETYPE_MAP.get(ext, 'application/octet-stream')
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
@@ -303,6 +320,22 @@ class User(UserMixin, db.Model):
         self.password_hash = generate_password_hash(password)
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+    def get_id(self):
+        """Tie each session to the password, so changing it signs out every other device."""
+        return f'{self.id}.{keyed_hash(app.config["SECRET_KEY"], self.password_hash)[:32]}'
+
+class LoginAttempt(db.Model):
+    """Recent sign-in tries, stored as keyed hashes."""
+    __tablename__ = 'login_attempt'
+
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(64), nullable=False, index=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+
+limiter = AttemptLimiter(db, LoginAttempt, app.config['SECRET_KEY'])
+# Checked when a username doesn't exist, so both kinds of failure take the same time.
+_UNUSED_HASH = generate_password_hash(os.urandom(16).hex())
 
 class UserPreference(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -735,8 +768,59 @@ class UserBadge(db.Model):
 
 
 @login_manager.user_loader
-def load_user(user_id):
-    return User.query.get(int(user_id))
+def load_user(session_id):
+    user_id = session_id.partition('.')[0]
+    user = db.session.get(User, int(user_id)) if user_id.isdigit() else None
+    return user if user and hmac.compare_digest(user.get_id(), session_id) else None
+
+
+def is_blocked_between(first_id, second_id):
+    """True if either person has blocked the other."""
+    return UserBlock.query.filter(db.or_(
+        db.and_(UserBlock.blocker_id == first_id, UserBlock.blocked_id == second_id),
+        db.and_(UserBlock.blocker_id == second_id, UserBlock.blocked_id == first_id)
+    )).first() is not None
+
+
+def can_view_cruise(cruise):
+    """The one rule for who can see a cruise and its photos."""
+    if not current_user.is_authenticated:
+        return False
+    if cruise.user_id == current_user.id:
+        return True
+    if is_blocked_between(current_user.id, cruise.user_id):
+        return False
+    if cruise.visibility == 'followers':
+        return UserFollow.query.filter_by(
+            follower_id=current_user.id, following_id=cruise.user_id, status='accepted'
+        ).first() is not None
+    return cruise.visibility == 'public'
+
+
+@app.context_processor
+def _template_helpers():
+    return {'can_view_cruise': can_view_cruise}
+
+
+@app.after_request
+def _security_headers(response):
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault('Content-Security-Policy',
+                                "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'")
+    if HOSTED:
+        response.headers.setdefault('Strict-Transport-Security', 'max-age=31536000')
+    return response
+
+
+@app.errorhandler(CSRFError)
+def _expired_form(error):
+    message = 'This page expired. Refresh it and try again.'
+    if request.headers.get('X-CSRFToken') is not None or request.is_json:
+        return jsonify({'error': message}), 400
+    flash(message, 'error')
+    return redirect(url_for('home'))
 
 if _db_url.startswith('sqlite'):
     os.makedirs(os.path.join(basedir, 'instance'), exist_ok=True)
@@ -862,37 +946,29 @@ def _lazy_db_init():
         print(f'[DB] Init failed, will retry: {_lazy_err}')
 
 @app.route('/uploads/<category>/<filename>')
+@login_required
 def serve_upload(category, filename):
-    """Serve uploaded images from the database."""
-    if category == 'profile_photos':
-        record = SocialProfile.query.filter_by(avatar_filename=filename).first()
-        if record and record.avatar_data:
-            resp = make_response(record.avatar_data)
-            resp.headers['Content-Type'] = record.avatar_mimetype or 'image/jpeg'
-            resp.headers['Cache-Control'] = 'public, max-age=86400'
-            return resp
-    elif category == 'cover_photos':
-        record = SocialProfile.query.filter_by(cover_filename=filename).first()
-        if record and record.cover_data:
-            resp = make_response(record.cover_data)
-            resp.headers['Content-Type'] = record.cover_mimetype or 'image/jpeg'
-            resp.headers['Cache-Control'] = 'public, max-age=86400'
-            return resp
+    """Serve an uploaded picture to members who are allowed to see it."""
+    data = mimetype = None
+    if category in ('profile_photos', 'cover_photos'):
+        part = 'avatar' if category == 'profile_photos' else 'cover'
+        record = SocialProfile.query.filter_by(**{f'{part}_filename': filename}).first()
+        if record and not is_blocked_between(current_user.id, record.user_id):
+            data, mimetype = getattr(record, f'{part}_data'), getattr(record, f'{part}_mimetype')
     elif category == 'social_photos':
         record = SocialPost.query.filter_by(image_filename=filename).first()
-        if record and record.image_data:
-            resp = make_response(record.image_data)
-            resp.headers['Content-Type'] = record.image_mimetype or 'image/jpeg'
-            resp.headers['Cache-Control'] = 'public, max-age=86400'
-            return resp
+        if record and not is_blocked_between(current_user.id, record.user_id):
+            data, mimetype = record.image_data, record.image_mimetype
     elif category == 'cruise_photos':
         record = CruisePhoto.query.filter_by(filename=filename).first()
-        if record and record.image_data:
-            resp = make_response(record.image_data)
-            resp.headers['Content-Type'] = record.image_mimetype or 'image/jpeg'
-            resp.headers['Cache-Control'] = 'public, max-age=86400'
-            return resp
-    return '', 404
+        if record and can_view_cruise(record.cruise):
+            data, mimetype = record.image_data, record.image_mimetype
+    if not data:
+        return '', 404
+    response = make_response(data)
+    response.headers['Content-Type'] = mimetype if mimetype in MIMETYPE_MAP.values() else 'image/jpeg'
+    response.headers['Cache-Control'] = 'private, max-age=3600'
+    return response
 
 
 @app.route('/')
@@ -958,7 +1034,7 @@ def home():
     if current_user.is_authenticated and current_user.preferences and current_user.preferences.countdown_cruise_id:
         from datetime import date
         cc = CruiseHistory.query.get(current_user.preferences.countdown_cruise_id)
-        if cc and cc.begindate > date.today():
+        if cc and cc.user_id == current_user.id and cc.begindate > date.today():
             countdown_cruise = cc
             countdown_days = (cc.begindate - date.today()).days
 
@@ -1119,7 +1195,10 @@ def add_cruise():
             filename = secure_filename(file.filename)
             unique_filename = f"{new_cruise.cruiseid}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{filename}"
             file_data = file.read()
-            mimetype = get_mimetype(filename)
+            mimetype = image_type(file_data)
+            if not mimetype:
+                flash(f"{filename} isn't a picture, so it was skipped.", 'warning')
+                continue
             photo = CruisePhoto(
                 cruise_id=new_cruise.cruiseid,
                 filename=unique_filename,
@@ -1514,6 +1593,8 @@ def clear_budget():
 @login_required
 def set_countdown():
     cruise_id = request.form.get('cruise_id', type=int)  # None if missing/empty
+    if cruise_id is not None:
+        CruiseHistory.query.filter_by(cruiseid=cruise_id, user_id=current_user.id).first_or_404()
     pref = UserPreference.query.filter_by(user_id=current_user.id).first()
     if not pref:
         pref = UserPreference(user_id=current_user.id)
@@ -1766,7 +1847,10 @@ def upload_photos(cruise_id):
             filename = secure_filename(file.filename)
             unique_filename = f"{cruise_id}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{filename}"
             file_data = file.read()
-            mimetype = get_mimetype(filename)
+            mimetype = image_type(file_data)
+            if not mimetype:
+                skipped.append({'filename': filename, 'reason': "This file isn't a picture."})
+                continue
 
             photo = CruisePhoto(
                 cruise_id=cruise_id,
@@ -1819,58 +1903,152 @@ def delete_photo(photo_id):
     db.session.commit()
     return jsonify({'success': True})
 
+TOO_MANY_TRIES = 'Too many tries. Wait 15 minutes, then try again.'
+
+
+def _start_session(user):
+    session.clear()  # nothing from before the sign-in carries over
+    login_user(user)
+
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        username = request.form['username']
-        email = request.form['email']
-        password = request.form['password']
-        confirm = request.form['confirm password']
-        
-        existing_user = User.query.filter_by(username=username).first()
-        if existing_user:
-            flash('Username already exists')
-            return redirect(url_for('register'))
-        
-        if password != confirm:
-            flash('Passwords do not match')
-            return redirect(url_for('register'))
-        
-        new_user = User(username=username, email=email)
-        new_user.set_password(password)
-        db.session.add(new_user)
-        db.session.commit()
+        username = request.form.get('username', '').strip()
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
 
-        login_user(new_user)
+        if limiter.blocked(register=request.remote_addr):
+            flash(TOO_MANY_TRIES, 'error')
+            return render_template('register.html', username=username, email=email), 429
+
+        error = username_error(username) or email_error(email) or password_error(password, username, email)
+        if not error and password != request.form.get('confirm password', ''):
+            error = 'Passwords do not match'
+        if not error:
+            limiter.add(register=request.remote_addr)
+            taken = User.query.filter(db.or_(db.func.lower(User.username) == username.lower(),
+                                             db.func.lower(User.email) == email)).first()
+            if taken:
+                error = 'That username or email is already in use.'
+        if not error:
+            new_user = User(username=username, email=email)
+            new_user.set_password(password)
+            db.session.add(new_user)
+            try:
+                db.session.commit()
+            except IntegrityError:  # someone took the name a moment ago
+                db.session.rollback()
+                error = 'That username or email is already in use.'
+        if error:
+            flash(error, 'error')
+            return render_template('register.html', username=username, email=email), 400
+
+        _start_session(new_user)
         flash('Welcome to Histacruise!')
         return redirect(url_for('home'))
-    
+
     return render_template('register.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        
-        user = User.query.filter_by(username=username).first()
-        
-        if user and user.check_password(password):
-            login_user(user)
+        name = request.form.get('username', '').strip()
+        password = request.form.get('password', '')[:1000]
+
+        user = User.query.filter_by(username=name).first() \
+            or User.query.filter(db.func.lower(User.email) == name.lower()).first()
+        account = f'id:{user.id}' if user else f'name:{name.lower()}'
+        counted = {'pair': f'{account}|{request.remote_addr}', 'user': account, 'ip': request.remote_addr}
+
+        if limiter.blocked(**counted):
+            flash(TOO_MANY_TRIES, 'error')
+            return render_template('login.html'), 429
+        limiter.add(**counted)
+
+        if check_password_hash(user.password_hash if user else _UNUSED_HASH, password) and user:
+            limiter.clear(pair=counted['pair'], user=counted['user'])
+            _start_session(user)
             flash('Logged in successfully!')
-            return redirect(url_for('home'))
-        else:
-            flash('Invalid username or password')
-            return redirect(url_for('login'))
-    
+            return redirect(safe_next(request.args.get('next')) or url_for('home'))
+        flash('Invalid username or password', 'error')
+        return render_template('login.html'), 401
+
     return render_template('login.html')
 
-@app.route('/logout')
+@app.route('/logout', methods=['POST'])
 @login_required
 def logout():
     logout_user()
+    session.clear()
     flash('You have been logged out.')
     return redirect(url_for('home'))
+
+
+def _is_demo_account():
+    return current_user.email in DEMO_EMAILS
+
+
+def _is_admin():
+    return current_user.username in ADMIN_USERNAMES and not _is_demo_account()
+
+
+def _password_confirmed():
+    """Ask for the current password before a sensitive change, with its own limit on tries."""
+    if limiter.blocked(confirm=current_user.id):
+        flash(TOO_MANY_TRIES, 'error')
+        return False
+    if not current_user.check_password(request.form.get('current_password', '')[:1000]):
+        limiter.add(confirm=current_user.id)
+        flash('Your current password is not right.', 'error')
+        return False
+    limiter.clear(confirm=current_user.id)
+    return True
+
+
+def _replace_password(password):
+    """Save the password with a new hash. Every other session stops working."""
+    user = db.session.get(User, current_user.id)
+    user.set_password(password)
+    db.session.commit()
+    _start_session(user)
+
+
+@app.route('/account')
+@login_required
+def account():
+    return render_template('account.html', is_demo=_is_demo_account(), is_admin=_is_admin())
+
+
+@app.route('/account/password', methods=['POST'])
+@login_required
+def change_password():
+    if _is_demo_account():
+        abort(403)
+    new = request.form.get('new_password', '')
+    if _password_confirmed():
+        error = password_error(new, current_user.username, current_user.email)
+        if not error and new != request.form.get('confirm_new_password', ''):
+            error = 'The new passwords do not match.'
+        if not error and current_user.check_password(new):
+            error = 'Choose a password that is different from your current one.'
+        if error:
+            flash(error, 'error')
+        else:
+            _replace_password(new)
+            flash('Password changed. Your other devices are signed out.', 'success')
+    return redirect(url_for('account'))
+
+
+@app.route('/account/sign-out-others', methods=['POST'])
+@login_required
+def sign_out_others():
+    if _is_demo_account():
+        abort(403)
+    if _password_confirmed():
+        _replace_password(request.form['current_password'])
+        flash('Your other devices are signed out.', 'success')
+    return redirect(url_for('account'))
 
 # ============== AUTOMATED PIPELINE SCHEDULER ==============
 
@@ -1953,7 +2131,9 @@ def setup_scheduler():
 
 # Start scheduler — runs under both gunicorn and direct python app.py
 # Guard prevents double-start when Flask dev reloader forks a second process
-if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
+# Set HISTACRUISE_PIPELINE=off to run without collecting data, for example in tests.
+if os.environ.get('HISTACRUISE_PIPELINE') != 'off' and (
+        not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true'):
     scheduler = setup_scheduler()
 
     # Run full pipeline on startup in background so data is ready immediately
@@ -1972,10 +2152,12 @@ if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
     import threading
     threading.Thread(target=_initial_pipeline_run, daemon=True).start()
 
-@app.route('/admin/run-pipeline')
+@app.route('/admin/run-pipeline', methods=['POST'])
 @login_required
 def admin_run_pipeline():
-    """Manually trigger the full pipeline. Admin/owner use only."""
+    """Manually trigger the full pipeline. Only for names in ADMIN_USERNAMES."""
+    if not _is_admin():
+        abort(403)
     def _run():
         try:
             from HC_Pipeline.main import Pipeline
@@ -1989,4 +2171,4 @@ def admin_run_pipeline():
 
 
 if __name__ == '__main__':
-    app.run(debug=True, use_reloader=False)  # use_reloader=False prevents double scheduler
+    app.run(debug=not HOSTED and os.environ.get('FLASK_DEBUG') == '1', use_reloader=False)  # use_reloader=False prevents double scheduler

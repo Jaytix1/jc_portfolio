@@ -51,15 +51,15 @@
             </div>
             {% if state == 'friends' %}
                 <button class="btn-secondary discover-follow-btn btn-friends"
-                        onclick="unfriendDiscover('{{ user.username }}', this)">Friends &#10003;</button>
+                        onclick='unfriendDiscover({{ user.username|tojson }}, this)'>Friends &#10003;</button>
             {% elif state == 'pending_sent' %}
                 <button class="btn-secondary discover-follow-btn"
-                        onclick="cancelRequestDiscover('{{ user.username }}', this)">Requested &times;</button>
+                        onclick='cancelRequestDiscover({{ user.username|tojson }}, this)'>Requested &times;</button>
             {% elif state == 'pending_received' %}
                 <a href="{{ url_for('social.profile', username=user.username) }}" class="btn-primary discover-follow-btn">View Request</a>
             {% else %}
                 <button class="btn-primary discover-follow-btn"
-                        onclick="sendRequestDiscover('{{ user.username }}', this)">Add Friend</button>
+                        onclick='sendRequestDiscover({{ user.username|tojson }}, this)'>Add Friend</button>
             {% endif %}
         </div>
         {% else %}

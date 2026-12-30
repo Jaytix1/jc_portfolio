@@ -22,21 +22,21 @@
         {% else %}
         <div class="profile-header-actions">
             {% if is_blocked_by_me %}
-                <button class="btn-secondary" onclick="unblockUser('{{ profile_user.username }}', this)">Unblock</button>
+                <button class="btn-secondary" onclick='unblockUser({{ profile_user.username|tojson }}, this)'>Unblock</button>
             {% elif is_blocked_by_them %}
                 <span class="btn-secondary" style="opacity:0.6;cursor:default;">Unavailable</span>
             {% elif friend_state == 'friends' %}
-                <button id="friendBtn" class="btn-secondary btn-friends" onclick="unfriendUser('{{ profile_user.username }}', this)">Friends &#10003;</button>
+                <button id="friendBtn" class="btn-secondary btn-friends" onclick='unfriendUser({{ profile_user.username|tojson }}, this)'>Friends &#10003;</button>
             {% elif friend_state == 'pending_sent' %}
-                <button id="friendBtn" class="btn-secondary" onclick="cancelRequest('{{ profile_user.username }}', this)">Request Sent &times;</button>
+                <button id="friendBtn" class="btn-secondary" onclick='cancelRequest({{ profile_user.username|tojson }}, this)'>Request Sent &times;</button>
             {% elif friend_state == 'pending_received' %}
                 <button class="btn-primary" onclick="acceptRequest({{ pending_request_id }}, this)">Accept Request</button>
                 <button class="btn-secondary" onclick="rejectRequest({{ pending_request_id }}, this)">Decline</button>
             {% else %}
-                <button id="friendBtn" class="btn-primary" onclick="sendFriendRequest('{{ profile_user.username }}', this)">Add Friend</button>
+                <button id="friendBtn" class="btn-primary" onclick='sendFriendRequest({{ profile_user.username|tojson }}, this)'>Add Friend</button>
             {% endif %}
             {% if not is_blocked_by_me and not is_blocked_by_them %}
-                <button class="btn-danger-sm" onclick="blockUser('{{ profile_user.username }}', this)" title="Block user">Block</button>
+                <button class="btn-danger-sm" onclick='blockUser({{ profile_user.username|tojson }}, this)' title="Block user">Block</button>
             {% endif %}
         </div>
         {% endif %}
@@ -342,6 +342,7 @@
             <div class="create-post-divider"></div>
 
             <form method="POST" action="{{ url_for('social.edit_profile') }}" enctype="multipart/form-data" class="edit-profile-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <!-- Display Name -->
                 <div class="edit-profile-field">

@@ -177,6 +177,7 @@
                 </div>
                 <div class="budget-edit-form" id="budgetEditForm" style="display: none;">
                     <form method="POST" action="{{ url_for('set_budget') }}" class="budget-form-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <label>New Budget Amount:</label>
                             <input type="number" name="yearly_budget" step="0.01" value="{{ yearly_budget }}" required>
@@ -194,6 +195,7 @@
                     <h4>Set Your Cruise Budget</h4>
                     <p>Track your cruise spending for {{ current_year }} by setting a yearly budget.</p>
                     <form method="POST" action="{{ url_for('set_budget') }}" class="budget-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <input type="number" name="yearly_budget" step="0.01" placeholder="Enter budget amount (e.g., 5000)" required>
                         <button type="submit" class="btn-primary">Set Budget</button>
                     </form>

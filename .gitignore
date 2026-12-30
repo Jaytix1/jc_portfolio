@@ -19,6 +19,9 @@ env/
 # Claude Code
 .claude/settings.local.json
 
+# Histacruise session key
+Histacruise/instance/secret_key
+
 # OS
 .DS_Store
 Thumbs.db

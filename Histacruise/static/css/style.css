@@ -154,6 +154,28 @@ nav a:hover, .nav-links a:hover {
     background: #dad5de;
 }
 
+nav form.nav-logout {
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav form.nav-logout button[type="submit"] {
+    background: none;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 5px;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(9, 9, 9, 0.4);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+nav form.nav-logout button[type="submit"]:hover {
+    background: #dad5de;
+}
+
 /* ===== FLASH MESSAGES ===== */
 .flash-messages {
     margin: 20px 0;
