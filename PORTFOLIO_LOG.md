@@ -48,7 +48,20 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - Fixed: the case study back link was hidden on phones
 - Checked at desktop and phone width: no broken local links or images, no sideways scrolling, menu and animation work. The contact form was not test-sent
 
+### FlakkOps browser demo
+- New `portfolio/demos/flakkops/`: FlakkOps rebuilt to run in the browser, so it needs no Render service. Sample data, saved only in the visitor's browser
+- Look: "Current" (option 1 of 4, chosen by Joshua), matching the portfolio. Samples are in `design-samples/flakkops/`
+- Reads PDF and CSV manifests, including multi-page PDFs. Excel is not supported
+- Fixed compared with the Python app: items lost on later PDF pages, CSV files coming in empty, charts fixed to 2025/2026, high-priority tasks sorting last
+- The assistant uses built-in rules, not AI, and says so on screen
+- The Python app in `FlakkOps/` is unchanged and still has those problems
+- Sample products use made-up names and codes
+- Live demo links on the homepage, case study and both READMEs now open this version
+- Case study: added a line explaining the browser version. "Powered by FlakkAi" now says Claude, because the code calls Claude directly (homepage too)
+
 ### Open items
+- [ ] FlakkOps demo: try a real manifest (private test only, keep it off GitHub)
+- [ ] FlakkAi: browser demo with saved example reviews
 - [x] Anthropic API key from `FlakkAi/.env` revoked by Joshua (2026-12-30); FlakkAi needs a new key, kept out of GitHub
 - [x] Removed from GitHub tracking (still on this PC, and in older history): `FlakkAi/.env`, `cookies.txt`, `.claude/settings.local.json`, `Histacruise/.claude/settings.local.json`, `tmpclaude-d2ce-cwd`
 - [ ] `FlakkAi/.claude/settings.local.json` is still tracked too

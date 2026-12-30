@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlakkOps Demo</title>
+    <meta name="description" content="Browser demo of FlakkOps, a shipment manifest and inventory dashboard by Joshua Cundiff.">
+    <meta name="theme-color" content="#0B1C2C">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#/dashboard"><img src="images/mark.png" alt="">FlakkOps</a>
+            <nav class="nav" id="nav" aria-label="Main"></nav>
+            <a class="back-home" href="../../projects/flakkops/index.html">Case study</a>
+        </div>
+    </div>
+
+    <header class="hero tall" id="hero">
+        <div class="wrap" id="hero-text"></div>
+        <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C170 62 210 22 360 32S580 82 720 56S980 0 1200 22V101H0Z"/></svg>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <div class="wrap" id="view"><noscript>This demo needs JavaScript turned on.</noscript></div>
+    </main>
+
+    <footer class="demo-bar wrap">
+        <span id="demo-note">Demo with sample data. Your changes stay in this browser and refresh each week.</span>
+        <button type="button" data-action="reset">Reset sample data</button>
+        <a href="https://github.com/Jaytix1/jc_portfolio/tree/main/FlakkOps" target="_blank" rel="noopener noreferrer">Original Python app</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/parser.js" defer></script>
+    <script src="js/assistant.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="../../js/flow.js" defer></script>
+</body>
+</html>

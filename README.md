@@ -21,7 +21,7 @@ An AI-powered code analysis platform that detects bugs, security vulnerabilities
 ### [FlakkOps](./FlakkOps) — Operational Intelligence Dashboard
 Built while I was Operations Manager at Skechers to automate weekly shipment manifest processing, track hundreds of SKUs, detect new products before arrival, and surface AI-powered insights. Reduced manual processing time by ~80%.
 
-**Live Demo:** https://jc-portfolio-1.onrender.com  
+**Live Demo:** https://jc-portfolio-r63w.onrender.com/demos/flakkops/index.html  
 `Python` `Flask` `SQLite` `pdfplumber` `Pandas`
 
 ---

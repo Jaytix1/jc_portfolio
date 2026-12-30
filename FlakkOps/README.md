@@ -2,7 +2,7 @@
 
 Built while I was Operations Manager at Skechers USA to automate weekly shipment manifest processing, track hundreds of SKUs, detect new products before arrival, and surface AI-powered operational insights. Reduced manual data processing time by ~80%.
 
-**Live Demo:** https://jc-portfolio-1.onrender.com
+**Live Demo:** https://jc-portfolio-r63w.onrender.com/demos/flakkops/index.html (browser version, sample data)
 
 ---
 
