@@ -13,7 +13,7 @@ Software engineer and data analyst, CS graduate (USF, May 2026), Google Data Ana
 ### [FlakkAi](./FlakkAi) — AI Code Analysis Platform
 An AI-powered code analysis platform that detects bugs, security vulnerabilities, and performance issues across 13+ languages. Powered by the Claude API (Anthropic).
 
-**Live Demo:** https://jc-portfolio-gjm1.onrender.com  
+**Live Demo:** https://jc-portfolio-r63w.onrender.com/demos/flakkai/index.html  
 `Python` `Flask` `Claude API` `JavaScript`
 
 ---

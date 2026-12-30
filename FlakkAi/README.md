@@ -2,7 +2,7 @@
 
 An AI-powered code analysis platform that detects bugs, security vulnerabilities, and performance issues in real time. Powered by the Claude API (Anthropic).
 
-**Live Demo:** https://jc-portfolio-gjm1.onrender.com
+**Live Demo:** https://jc-portfolio-r63w.onrender.com/demos/flakkai/index.html (saved example reviews)
 
 ---
 

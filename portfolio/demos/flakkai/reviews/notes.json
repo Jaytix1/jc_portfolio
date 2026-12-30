@@ -1,0 +1,6 @@
+{
+  "orders": "One line is wrong. Under the password issue, the review lists \"Never version-controlled\" as a problem. The real problem is the opposite: once the file is committed, the password stays in the project's history.",
+  "comments": "The review missed one thing. Rebuilding the list with innerHTML += also removes the click handlers from every earlier comment. Its recommended fix solves that too.",
+  "inventory": "The bug is real and the fixes work, but the walkthrough is wrong. With quantities 0, 5, 0 the original loop does remove both empty items. It misses one only when two are side by side, such as 0, 0, 5.",
+  "inactive": "The review files the NULL problem under performance and calls the logic correct. It is really a bug: one 2026 order without a customer ID makes the whole query return nothing."
+}

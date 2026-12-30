@@ -1,0 +1,7 @@
+[
+  { "id": "orders", "title": "Order lookup", "file": "orders.py", "language": "python", "label": "Python" },
+  { "id": "comments", "title": "Comment list", "file": "comments.js", "language": "javascript", "label": "JavaScript" },
+  { "id": "inventory", "title": "Inventory", "file": "Inventory.java", "language": "java", "label": "Java" },
+  { "id": "inactive", "title": "Inactive customers", "file": "inactive_customers.sql", "language": "sql", "label": "SQL" },
+  { "id": "search", "title": "Binary search", "file": "search.py", "language": "python", "label": "Python" }
+]

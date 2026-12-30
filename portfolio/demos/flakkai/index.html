@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlakkAi Demo</title>
+    <meta name="description" content="Browser demo of FlakkAi, an AI code review tool by Joshua Cundiff.">
+    <meta name="theme-color" content="#0B1C2C">
+    <link rel="icon" href="images/mark.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Shares the FlakkOps theme so both demos look the same -->
+    <link rel="stylesheet" href="../flakkops/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#/orders"><img src="images/mark.png" alt="">FlakkAi</a>
+            <nav class="nav" id="nav" aria-label="Main"></nav>
+            <a class="back-home" href="../../projects/flakk-ai/index.html">Case study</a>
+        </div>
+    </div>
+
+    <header class="hero tall" id="hero">
+        <div class="wrap" id="hero-text"></div>
+        <svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C170 62 210 22 360 32S580 82 720 56S980 0 1200 22V101H0Z"/></svg>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <div class="wrap" id="view"><noscript>This demo needs JavaScript turned on.</noscript></div>
+    </main>
+
+    <footer class="demo-bar wrap">
+        <span>Demo with saved reviews. Nothing is sent to an AI from this page.</span>
+        <a href="https://github.com/Jaytix1/jc_portfolio/tree/main/FlakkAi" target="_blank" rel="noopener noreferrer">Original Python app</a>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="../../js/flow.js" defer></script>
+</body>
+</html>

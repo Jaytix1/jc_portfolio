@@ -59,9 +59,17 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - Live demo links on the homepage, case study and both READMEs now open this version
 - Case study: added a line explaining the browser version. "Powered by FlakkAi" now says Claude, because the code calls Claude directly (homepage too)
 
+### FlakkAi browser demo
+- New `portfolio/demos/flakkai/`: five code examples (Python x2, JavaScript, Java, SQL), each with a review to compare against. Shares FlakkOps' style file, so both demos look the same
+- The reviews are real: collected 2026-12-30 from Claude Haiku 4.5 with FlakkAi's own prompt, wording unedited
+- Each was checked against its code. Four have a short fact check underneath where the AI was wrong or missed something
+- Live demo links on the homepage and both READMEs point to this version, and the case study now has demo and source buttons
+- New `FlakkAi/capture_demo_reviews.ps1`: collects the real reviews using FlakkAi's own prompt and model
+- Python 3.13.17 reinstalled after the PC reset
+
 ### Open items
 - [ ] FlakkOps demo: try a real manifest (private test only, keep it off GitHub)
-- [ ] FlakkAi: browser demo with saved example reviews
+- [x] FlakkAi demo published
 - [x] Anthropic API key from `FlakkAi/.env` revoked by Joshua (2026-12-30); FlakkAi needs a new key, kept out of GitHub
 - [x] Removed from GitHub tracking (still on this PC, and in older history): `FlakkAi/.env`, `cookies.txt`, `.claude/settings.local.json`, `Histacruise/.claude/settings.local.json`, `tmpclaude-d2ce-cwd`
 - [ ] `FlakkAi/.claude/settings.local.json` is still tracked too

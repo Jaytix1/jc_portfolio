@@ -1,0 +1,64 @@
+/* FlakkAi demo: only what the shared FlakkOps theme doesn't cover. */
+:root { --mono: 'IBM Plex Mono', Consolas, monospace; }
+
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.review-grid > * { min-width: 0; }
+.file-name { font-family: var(--mono); font-size: .92rem; color: var(--pale); }
+
+/* Code with line numbers */
+.code { display: flex; overflow-x: auto; margin: 0 -8px; font: 400 .9rem/1.7 var(--mono); }
+.code pre { margin: 0; font: inherit; }
+.code code, .prose pre code { font: inherit; letter-spacing: 0; white-space: pre; }
+.code .lines { position: sticky; left: 0; padding: 0 14px 0 8px; text-align: right; color: var(--text-muted); background: var(--panel); user-select: none; }
+.code code { display: block; padding-right: 12px; }
+
+/* Review text */
+.review-start { display: grid; justify-items: start; gap: 18px; color: var(--pale); }
+.source-note { margin-bottom: 18px; padding: 10px 18px; border-radius: 16px; background: var(--raised); font-size: .95rem; color: var(--pale); }
+.source-note.placeholder { background: var(--accent-yellow); color: #2E1F00; }
+.prose > * + * { margin-top: 14px; }
+.prose > * + h1, .prose > * + h2, .prose > * + h3 { margin-top: 30px; }
+.prose h1, .prose h2 { font-size: 1.25rem; }
+.prose h3, .prose h4 { font-size: 1.1rem; }
+.prose strong { font-weight: 500; color: var(--teal); }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose ul { list-style: disc; }
+.prose li + li { margin-top: 6px; }
+.prose code { padding: 2px 6px; border-radius: 6px; background: var(--raised); font: 400 .88em var(--mono); letter-spacing: 0; white-space: break-spaces; }
+.prose pre { overflow-x: auto; padding: 16px 18px; border-radius: 18px; background: var(--deep); font: 400 .88rem/1.65 var(--mono); }
+.prose pre code { padding: 0; background: none; }
+.prose hr { border: 0; border-top: 1px solid var(--hairline); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--hairline); text-align: left; }
+
+.fact-check { margin-top: 30px; padding: 18px 20px; border: 1.5px solid var(--teal); border-radius: 18px; }
+.fact-check h3 { margin-bottom: 6px; font-size: 1.1rem; color: var(--teal); }
+
+/* Code colors, from the site palette */
+.hljs-comment, .hljs-quote { color: var(--text-muted); }
+.hljs-keyword, .hljs-literal, .hljs-built_in, .hljs-type { color: var(--accent-cyan); }
+.hljs-string, .hljs-regexp { color: var(--accent-green); }
+.hljs-number { color: var(--accent-yellow); }
+.hljs-title, .hljs-title.function_, .hljs-title.class_ { color: var(--teal); }
+.hljs-subst { color: var(--white); }
+
+/* How it works */
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; }
+.steps li { counter-increment: step; color: var(--pale); }
+.steps li::before { content: counter(step); display: block; font-size: 2.4rem; font-weight: 500; line-height: 1.1; color: var(--teal); }
+.steps strong { display: block; margin: 4px 0; font-size: 1.15rem; font-weight: 500; color: var(--white); }
+.areas { display: grid; }
+.areas > div { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; padding: 13px 0; border-top: 1px solid var(--hairline); }
+.areas > :first-child { border-top: 0; padding-top: 2px; }
+.areas dt { font-weight: 500; }
+.areas dd { color: var(--pale); }
+.card > p { max-width: 42em; color: var(--pale); }
+.card > p + p { margin-top: 12px; }
+
+@media (max-width: 1000px) { .review-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+    .nav { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 22px; }
+    .areas > div { grid-template-columns: 1fr; }
+    .code { font-size: .84rem; }
+}
