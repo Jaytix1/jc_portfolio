@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histacruise Demo</title>
+    <meta name="description" content="Log cruises, see their sea routes, compare costs and plan the next trip. A browser demo by Joshua Cundiff.">
+    <link rel="icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+        <div class="wrap">
+            <a class="logo" href="#/cruises"><img src="images/logo.png" width="126" height="74" alt="Histacruise"></a>
+            <nav aria-label="Main">
+                <a href="#/cruises">My cruises</a>
+                <a href="#/map">Map</a>
+                <a href="#/statistics">Statistics</a>
+                <a href="#/plan">Plan</a>
+                <a href="#/community">Community</a>
+                <a href="#/industry">Industry</a>
+            </nav>
+            <a class="btn" href="#/add">Add a cruise</a>
+        </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+        <div class="wrap">
+            <p>This demo starts with sample cruises. Anything you add stays in this browser.</p>
+            <p>
+                <a href="../../projects/histacruise/index.html">Case study</a>
+                <a href="https://github.com/Jaytix1/jc_portfolio/tree/main/Histacruise">Original Python app</a>
+                <button type="button" class="link" id="reset">Reset the demo</button>
+            </p>
+        </div>
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/searoute.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

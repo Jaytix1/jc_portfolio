@@ -67,7 +67,23 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - New `FlakkAi/capture_demo_reviews.ps1`: collects the real reviews using FlakkAi's own prompt and model
 - Python 3.13.17 reinstalled after the PC reset
 
+### Histacruise browser demo and account security
+- New `portfolio/demos/histacruise/`: add, edit, search and map cruises, statistics, badges, budget, compare two cruises, cost estimate, spreadsheet import and export, sample community feed. No login or server
+- Look: On Board, chosen by Joshua. Histacruise has its own brand, separate from the portfolio
+- The six cruises are sample data. Share prices and headlines are real, saved 2026-12-30 by the new `Histacruise/capture_demo_data.py`
+- Python app, accounts: sign-in limits, 10-character passwords, form forgery protection, an Account page to change the password and sign out other devices, safer cookies
+- Python app, privacy: private photos and cruises stay private, and blocking covers profiles and posts
+- Python app: a port or username can no longer run code on other members' pages
+- Everyone has to sign in again once. Hosting it needs a real `SECRET_KEY`
+- No password reset or email verification, because the app has no email service
+- New `Histacruise/tests/test_security.py`: 19 tests, all passing
+- Live demo links on the homepage, case study and both READMEs point to this version
+- Case study: four real screenshots of the demo, and corrected claims about being live, privacy, notifications, deals and ship details
+
 ### Open items
+- [x] Histacruise demo, security changes and corrected case study published
+- [ ] Histacruise: tidy up old uploaded files
+- [ ] Histacruise: remaining Python app fixes (return port, stock chart, countdown delete, phone layout and others)
 - [ ] FlakkOps demo: try a real manifest (private test only, keep it off GitHub)
 - [x] FlakkAi demo published
 - [x] Anthropic API key from `FlakkAi/.env` revoked by Joshua (2026-12-30); FlakkAi needs a new key, kept out of GitHub

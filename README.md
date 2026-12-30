@@ -29,7 +29,7 @@ Built while I was Operations Manager at Skechers to automate weekly shipment man
 ### [Histacruise](./Histacruise) — Full-Stack Cruise Tracking Application
 A full-stack web application for tracking personal cruise history with analytics dashboards, interactive port maps, a social community layer, and a live data pipeline collecting cruise industry stocks, news, and deals.
 
-**Live Demo:** https://jc-portfolio-2.onrender.com  
+**Live Demo:** https://jc-portfolio-r63w.onrender.com/demos/histacruise/index.html  
 `Python` `Flask` `PostgreSQL` `Supabase` `SQLAlchemy` `Chart.js` `Leaflet.js` `APScheduler`
 
 ---
@@ -73,4 +73,4 @@ pip install -r requirements.txt
 python seed.py
 ```
 
-Demo login: `demo@histacruise.com` / `Demo1234!`
+Demo login for the Python app: `demo@histacruise.com` / `Demo1234!`

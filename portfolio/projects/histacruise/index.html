@@ -388,7 +388,13 @@
             line-height: 1.5;
         }
 
+        .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 0 0 1.5rem; }
+        .shots figure { margin: 0; }
+        .shots img { width: 100%; height: auto; display: block; border-radius: 12px; }
+        .shots figcaption { margin-top: 0.5rem; font-size: 0.93rem; }
+
         @media (max-width: 768px) {
+            .shots { grid-template-columns: 1fr; }
             .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
             .feature-grid, .tech-grid, .skills-row { grid-template-columns: 1fr; }
             .pipeline-steps { flex-direction: column; align-items: flex-start; }
@@ -415,10 +421,10 @@
             <h1 class="project-hero-title">Histacruise</h1>
             <p class="project-hero-subtitle">
                 A full-stack cruise history tracker built from a personal need — combining interactive maps,
-                spending analytics, a live data pipeline, and a social community into one platform.
+                spending analytics, a scheduled data pipeline, and a social community into one platform.
             </p>
             <div class="hero-actions">
-                <a href="https://jc-portfolio-2.onrender.com/" class="btn-demo" target="_blank" rel="noopener noreferrer">
+                <a href="../../demos/histacruise/index.html" class="btn-demo" target="_blank" rel="noopener noreferrer">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     Live Demo
                 </a>
@@ -449,7 +455,7 @@
             </div>
             <div>
                 <span class="stat-num">4</span>
-                <div class="stat-lbl">Live Data Pipelines</div>
+                <div class="stat-lbl">Data Collectors</div>
             </div>
             <div>
                 <span class="stat-num">20+</span>
@@ -512,6 +518,14 @@
         <section class="cs-section">
             <h2><span class="cs-num">03.</span> Key Features</h2>
 
+            <div class="shots">
+                <figure><img src="images/cruises.png" alt="My cruises page, with a ship that has one lit window for each of 38 nights" loading="lazy"><figcaption>One lit window for every night at sea</figcaption></figure>
+                <figure><img src="images/map.png" alt="Map of cruise routes in Alaska, the Caribbean and the Mediterranean" loading="lazy"><figcaption>Routes that go around land</figcaption></figure>
+                <figure><img src="images/statistics.png" alt="Statistics page with spending by year and cost per night" loading="lazy"><figcaption>Spending and cost per night</figcaption></figure>
+                <figure><img src="images/industry.png" alt="Line chart of three cruise company share prices" loading="lazy"><figcaption>Cruise share prices, saved December 30, 2026</figcaption></figure>
+            </div>
+            <p>These screenshots show the browser demo with its sample cruises.</p>
+
             <div class="feature-grid">
                 <div class="feature-card">
                     <span class="icon">🗺️</span>
@@ -525,18 +539,18 @@
                 </div>
                 <div class="feature-card">
                     <span class="icon">📡</span>
-                    <h3>Live Data Pipeline</h3>
+                    <h3>Scheduled Data Pipeline</h3>
                     <p>HC_Pipeline runs on a schedule — pulling cruise stock prices (CCL, RCL, NCLH), industry news, deals, and ship specs automatically.</p>
                 </div>
                 <div class="feature-card">
                     <span class="icon">👥</span>
                     <h3>Social Community</h3>
-                    <p>Follow other cruisers, share posts about your voyages, react and comment, earn badges, and discover new users on the Discover page.</p>
+                    <p>Add friends, share posts about your voyages, react and comment, earn badges, and discover new users on the Discover page.</p>
                 </div>
                 <div class="feature-card">
                     <span class="icon">🔐</span>
                     <h3>User Authentication</h3>
-                    <p>Flask-Login with secure session management. Registration auto-logs users in. Profiles are private by default with selective sharing.</p>
+                    <p>Flask-Login sessions with sign-in limits and an account page to change a password or sign out other devices. Each cruise can be public, friends only, or private.</p>
                 </div>
                 <div class="feature-card">
                     <span class="icon">🏆</span>
@@ -551,7 +565,7 @@
                 <div class="feature-card">
                     <span class="icon">🔔</span>
                     <h3>Notifications</h3>
-                    <p>Real-time notification system for follows, likes, and comments. Unread badge count updates on every page load.</p>
+                    <p>Notifications for friend requests, reactions, and comments. The unread count refreshes about once a minute.</p>
                 </div>
             </div>
         </section>
@@ -564,9 +578,8 @@
                 a standalone data collection system that runs as a background service alongside the Flask app.
             </p>
             <p>
-                Rather than showing static data, Histacruise surfaces real, current information about the cruise
-                industry every time you load the homepage. The pipeline is orchestrated by APScheduler and runs
-                four collectors on different intervals:
+                While the app runs, the pipeline keeps its cruise industry information up to date. It is
+                orchestrated by APScheduler and runs four collectors on different intervals:
             </p>
 
             <div class="pipeline-diagram">
@@ -591,14 +604,14 @@
             <ul>
                 <li><strong>Stock Collector:</strong> Pulls CCL, RCL, and NCLH share prices via yfinance. Shows current price, daily change, and sparklines on the dashboard.</li>
                 <li><strong>News Collector:</strong> Parses RSS feeds from CruiseHive and other maritime publications. Stores headlines with links for the news section.</li>
-                <li><strong>Deals Collector:</strong> Scrapes active promotions from major cruise lines. Falls back to generated sample deals when pages are inaccessible.</li>
-                <li><strong>Ship Collector:</strong> Gathers technical specs for ships in the database. Attempts Wikipedia API; gracefully handles rate limiting.</li>
+                <li><strong>Deals Collector:</strong> Looks for promotions on major cruise line pages. It also adds sample deals, because many of those pages block automated reading. The browser demo leaves deals out.</li>
+                <li><strong>Ship Collector:</strong> Gathers technical specs for ships in the database. It uses the Wikipedia API, which has been refusing these requests, so most specs are still missing.</li>
             </ul>
 
             <div class="highlight-box">
                 <p>
-                    <strong>Design decision:</strong> The pipeline runs in a daemon thread at startup so data is
-                    always ready on first visit — employers and users never see empty sections.
+                    <strong>Design decision:</strong> The first collection runs in a background thread at startup, so the
+                    app can answer visitors while the data loads.
                 </p>
             </div>
         </section>
@@ -677,7 +690,7 @@
                 <div class="skill-item">
                     <span class="skill-icon">🔒</span>
                     <h3>Auth & Security</h3>
-                    <p>Flask-Login sessions, password hashing, env-var secrets, CSRF-safe forms, and input validation.</p>
+                    <p>Flask-Login sessions, password hashing, env-var secrets, CSRF-protected forms, sign-in limits, and input validation, covered by 19 automated tests.</p>
                 </div>
                 <div class="skill-item">
                     <span class="skill-icon">📈</span>
@@ -687,7 +700,7 @@
                 <div class="skill-item">
                     <span class="skill-icon">🚀</span>
                     <h3>Deployment & DevOps</h3>
-                    <p>Deployed on Render with Gunicorn, seed scripts, schema migrations, and persistent cloud database.</p>
+                    <p>Set up for Render with Gunicorn, seed scripts, schema migrations, and persistent cloud database.</p>
                 </div>
             </div>
         </section>
@@ -696,18 +709,18 @@
         <section class="cs-section">
             <h2><span class="cs-num">07.</span> Try It Yourself</h2>
             <p>
-                Histacruise is fully live with demo credentials pre-loaded. Log in to explore the dashboard,
-                community feed, analytics, and live pipeline data — or register your own account and start
-                tracking your cruise history.
+                The demo is a browser version of Histacruise. It opens right away with sample cruises and needs no
+                login. Add your own, plan the next one, or compare two. Anything you change stays in your browser.
             </p>
             <div class="highlight-box">
                 <p>
-                    <strong>Demo credentials:</strong> Email: <code style="font-family: Consolas, monospace; color: #4CC9C0;">demo@histacruise.com</code>
-                    &nbsp;&nbsp;Password: <code style="font-family: Consolas, monospace; color: #4CC9C0;">Demo1234!</code>
+                    <strong>What is different:</strong> the demo rebuilds the main features in JavaScript, with map
+                    routes that go around land. The original Python app, with accounts, friends, photos, and the data
+                    pipeline, is in the source code.
                 </p>
             </div>
             <div style="margin-top: 1.5rem;">
-                <a href="https://jc-portfolio-2.onrender.com/" class="btn-demo" target="_blank" rel="noopener noreferrer">
+                <a href="../../demos/histacruise/index.html" class="btn-demo" target="_blank" rel="noopener noreferrer">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     Open Histacruise
                 </a>
