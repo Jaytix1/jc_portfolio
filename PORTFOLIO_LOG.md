@@ -99,6 +99,15 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - Stock chart shows percent change on one scale, instead of prices on two
 - Checked in both modes at phone and desktop width. 30 tests pass
 
+### Cruise Price Predictor wording
+- The case study, homepage card, web resume and README now say the 5,000 records are synthetic, not real prices
+- Removed travel advice and market claims the generated data can't support, and the "industry data" wording
+- Scores are shown as R² (0.935), not percentages. Per-night and booking-window statements corrected against the data
+- `resume.pdf` and the other resumes and cover letter were not changed
+
+### Contact form
+- One labeled test message sent from the live site on Dec 30, 2026. The site showed "Message sent!" and Formspree returned 200. Inbox delivery still to be confirmed
+
 ### Open items
 - [x] Histacruise demo, security changes and corrected case study published
 - [x] Histacruise: old uploaded files removed, and new uploads are ignored by Git
@@ -109,7 +118,7 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - [x] Removed from GitHub tracking (still on this PC, and in older history): `FlakkAi/.env`, `cookies.txt`, `.claude/settings.local.json`, `Histacruise/.claude/settings.local.json`, `tmpclaude-d2ce-cwd`
 - [ ] `FlakkAi/.claude/settings.local.json` is still tracked too
 - [ ] Resume the three demo services on Render (all suspended, returning 503)
-- [ ] On hold, circle back: decide whether the Cruise Price Predictor page should say its data is synthetic
+- [x] Cruise Price Predictor page now says its data is synthetic
 - [ ] Retire old copies: `jcResume.pdf` (July), `Joshua Cundiff — Resume(C).pdf` (April)
 - [x] Pick a new look for the site (Current)
 - [x] FlakkAi case study: real screenshots of the current app added, and outdated wording fixed (dark theme, Ctrl+Enter, highlighting in the editor)

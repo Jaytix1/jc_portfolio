@@ -35,7 +35,7 @@ A full-stack web application for tracking personal cruise history with analytics
 ---
 
 ### [Data & ML Projects](./CustomerData_Analysis) — Analytics & Machine Learning
-Focused analytical projects including a Customer Segmentation Analysis (2,000 records, 5 personas) and a Cruise Price Predictor ML model (R² of 0.935 with Gradient Boosting).
+Focused analytical projects including a Customer Segmentation Analysis (2,000 records, 5 personas) and a Cruise Price Predictor ML model (R² of 0.935 with Gradient Boosting on 5,000 synthetic records).
 
 `Python` `Pandas` `NumPy` `Scikit-learn` `Matplotlib`
 
