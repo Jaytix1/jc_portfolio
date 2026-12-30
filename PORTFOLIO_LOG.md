@@ -80,10 +80,21 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - Live demo links on the homepage, case study and both READMEs point to this version
 - Case study: four real screenshots of the demo, and corrected claims about being live, privacy, notifications, deals and ship details
 
+### Histacruise Python app fixes
+- Round trips keep their return port. Only the same port twice in a row is dropped
+- Stock chart shows the newest 30 days, not the oldest
+- Deleting a cruise first clears its countdown and anything else that points at it
+- Pages fit phones. Pictures went from about 14 MB to under 1 MB (smaller WebP copies; the originals are still in the folder)
+- Sample deals say "Sample, not a real offer", don't link anywhere, and only appear when no real deals were found
+- Ship details come in from Wikipedia and show in the cruise details window. Wikipedia limits lookups, so ships people sailed on go first
+- Map routes follow the sea, using the same code as the browser demo
+- Also fixed: a script error on a post's first reaction, "$Not specified" as a cost, and the squeezed "No photos yet" message
+- New `Histacruise/tests/test_features.py`: 10 tests. All 29 tests pass
+
 ### Open items
 - [x] Histacruise demo, security changes and corrected case study published
 - [x] Histacruise: old uploaded files removed, and new uploads are ignored by Git
-- [ ] Histacruise: remaining Python app fixes (return port, stock chart, countdown delete, phone layout and others)
+- [x] Histacruise: remaining Python app fixes (return port, stock chart, countdown delete, phone layout and others)
 - [ ] FlakkOps demo: try a real manifest (private test only, keep it off GitHub)
 - [x] FlakkAi demo published
 - [x] Anthropic API key from `FlakkAi/.env` revoked by Joshua (2026-12-30); FlakkAi needs a new key, kept out of GitHub

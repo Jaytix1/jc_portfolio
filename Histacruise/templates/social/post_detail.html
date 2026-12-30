@@ -92,7 +92,7 @@
                 triggerBtn.classList.remove('reacted');
                 triggerBtn.querySelector('.reaction-trigger-icon').innerHTML = '&#9825;';
             }
-            triggerBtn.querySelector('.reaction-trigger-count').textContent = data.reaction_count;
+            triggerBtn.querySelector('.reaction-trigger-count').textContent = data.reaction_count || '';
 
             picker.classList.remove('show');
         });

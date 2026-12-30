@@ -38,8 +38,8 @@ The HC_Pipeline runs as a background daemon thread at startup and on a schedule:
 |---|---|---|
 | Stock Collector | Every 2 hours | CCL, RCL, NCLH share prices via yfinance |
 | News Collector | Every 3 hours | Headlines from cruise industry RSS feeds |
-| Deals Collector | Every 6 hours | Active promotions from major cruise lines |
-| Ship Collector | Every 24 hours | Technical specs for ships in the database |
+| Deals Collector | Every 6 hours | Promotions from major cruise lines, or labeled samples when none can be read |
+| Ship Collector | Every 24 hours | Ship details from Wikipedia, starting with ships members have sailed on |
 
 ## Account Security
 
@@ -53,7 +53,7 @@ The HC_Pipeline runs as a background daemon thread at startup and on a schedule:
 
 There is no email service, so the app can't verify email addresses or reset a forgotten password.
 
-Run the security tests with `python -m unittest discover tests`.
+Run the tests with `python -m unittest discover tests`. They cover security, cruises, the homepage and the data pipeline.
 
 ## Local Setup
 

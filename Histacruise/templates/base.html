@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
         // Send the form token with every change this site makes to itself.
@@ -28,14 +30,15 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <title>Histacruise - {% block title %}{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
 
-    {% if request.endpoint != "home" and request.endpoint != "social.profile" %}
-        <img src="{{url_for('static', filename='images/banner.png') }}" class="smallbanner" alt="Histacruise Banner" style="display: block; margin-left: auto; margin-right: auto;" >
-
-    {% endif %}
 </head>
 <body class="{{ 'dark-mode' if current_user.is_authenticated and current_user.preferences and current_user.preferences.dark_mode else '' }}">
+    {% block banner %}
+    {% if request.endpoint != "social.profile" %}
+    <img src="{{ url_for('static', filename='images/banner.webp') }}" class="smallbanner" alt="Histacruise" width="1536" height="532" style="display: block; margin-left: auto; margin-right: auto;">
+    {% endif %}
+    {% endblock %}
     <div class="container">
 
         <nav>

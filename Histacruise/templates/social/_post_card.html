@@ -110,9 +110,7 @@
             <button class="reaction-trigger {{ 'reacted' if user_react else '' }}"
                     onclick="toggleReactionPicker({{ post.id }}, event)">
                 <span class="reaction-trigger-icon">{{ emoji_map.get(user_react, '♡') }}</span>
-                {% if post.reaction_count > 0 %}
-                <span class="reaction-trigger-count">{{ post.reaction_count }}</span>
-                {% endif %}
+                <span class="reaction-trigger-count">{{ post.reaction_count or '' }}</span>
             </button>
             <div class="reaction-picker">
                 <button onclick="sendReaction({{ post.id }}, 'heart', this)" title="Heart" class="reaction-btn">❤️</button>

@@ -134,7 +134,7 @@ const SeaRoute = (() => {
 
     /** Points from one port to the next as [lat, lon]. Longitudes keep counting past 180. */
     function leg(a, b) {
-        const id = a.name + '|' + b.name;
+        const id = [a.lat, a.lon, b.lat, b.lon].join();
         if (cache.has(id)) return cache.get(id);
         const from = harbor(a), to = harbor(b);
         const inland = (p, i) => km(p.lat, p.lon, latOf(Math.floor(i / W)), lonOf(i % W));

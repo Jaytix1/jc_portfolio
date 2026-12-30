@@ -604,8 +604,8 @@
             <ul>
                 <li><strong>Stock Collector:</strong> Pulls CCL, RCL, and NCLH share prices via yfinance. Shows current price, daily change, and sparklines on the dashboard.</li>
                 <li><strong>News Collector:</strong> Parses RSS feeds from CruiseHive and other maritime publications. Stores headlines with links for the news section.</li>
-                <li><strong>Deals Collector:</strong> Looks for promotions on major cruise line pages. It also adds sample deals, because many of those pages block automated reading. The browser demo leaves deals out.</li>
-                <li><strong>Ship Collector:</strong> Gathers technical specs for ships in the database. It uses the Wikipedia API, which has been refusing these requests, so most specs are still missing.</li>
+                <li><strong>Deals Collector:</strong> Looks for promotions on major cruise line pages. Many of those pages block automated reading, so when no real deals are found it shows examples labeled as samples. The browser demo leaves deals out.</li>
+                <li><strong>Ship Collector:</strong> Gathers technical specs for ships in the database. It reads them from Wikipedia, starting with ships members have sailed on. Wikipedia limits how many lookups it allows, so the rest fill in over several days.</li>
             </ul>
 
             <div class="highlight-box">
@@ -690,7 +690,7 @@
                 <div class="skill-item">
                     <span class="skill-icon">🔒</span>
                     <h3>Auth & Security</h3>
-                    <p>Flask-Login sessions, password hashing, env-var secrets, CSRF-protected forms, sign-in limits, and input validation, covered by 19 automated tests.</p>
+                    <p>Flask-Login sessions, password hashing, env-var secrets, CSRF-protected forms, sign-in limits, and input validation, covered by 19 security tests.</p>
                 </div>
                 <div class="skill-item">
                     <span class="skill-icon">📈</span>

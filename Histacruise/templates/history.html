@@ -55,7 +55,7 @@
     {% if cruises %}
 
         <!-- Table View -->
-        <div id="tableView" style="display: none;">
+        <div id="tableView" class="table-scroll" style="display: none;">
         <table id="cruiseTable">
             <thead>
                 <tr>
@@ -553,6 +553,12 @@
                     <div class="view-detail-row"><strong>End Date:</strong> <span id="view_enddate"></span></div>
                     <div class="view-detail-row"><strong>Duration:</strong> <span id="view_duration"></span> days</div>
 
+                    <div id="view_ship_box" hidden>
+                        <div class="add-cruise-section-header" style="margin-top: 16px;">About the Ship</div>
+                        <div id="view_ship_facts"></div>
+                        <p class="ship-source">Details from Wikipedia</p>
+                    </div>
+
                     <div class="add-cruise-section-header" style="margin-top: 16px;">Ports Visited</div>
                     <div id="view_ports" class="ports-list">
                         <span class="no-ports">No ports recorded</span>
@@ -568,7 +574,7 @@
                     <div class="view-detail-row"><strong>Cabin Number:</strong> <span id="view_cabin"></span></div>
                     <div class="view-detail-row"><strong>Cabin Type:</strong> <span id="view_cabin_type"></span></div>
                     <div class="view-detail-row"><strong>Deck:</strong> <span id="view_deck"></span></div>
-                    <div class="view-detail-row"><strong>Total Cost:</strong> $<span id="view_cost"></span></div>
+                    <div class="view-detail-row"><strong>Total Cost:</strong> <span id="view_cost"></span></div>
                     <div class="view-detail-row"><strong>Rating:</strong> <span id="view_rating"></span></div>
 
                     <div class="add-cruise-section-header" style="margin-top: 16px;">Photos</div>
@@ -1300,6 +1306,8 @@
                 'studio': 'Studio (Solo)'
             };
 
+            const shipFacts = {{ ship_facts | tojson }};
+
             function openViewModal(btn) {
                 currentViewCruiseId = btn.dataset.cruiseId;
                 const beginDate = btn.dataset.beginDate;
@@ -1339,13 +1347,17 @@
                 document.getElementById('view_cruiseline').textContent = cruiselineName;
                 document.getElementById('view_ship').textContent = shipName;
                 document.getElementById('view_region').textContent = regionName;
+                const facts = shipFacts[btn.dataset.shipId] || [];
+                document.getElementById('view_ship_box').hidden = !facts.length;
+                document.getElementById('view_ship_facts').innerHTML = facts.map(([label, text]) =>
+                    `<div class="view-detail-row"><strong>${safeText(label)}:</strong> <span>${safeText(text)}</span></div>`).join('');
                 document.getElementById('view_begindate').textContent = beginDate;
                 document.getElementById('view_enddate').textContent = endDate;
                 document.getElementById('view_duration').textContent = duration;
                 document.getElementById('view_cabin').textContent = cabinNumber;
                 document.getElementById('view_cabin_type').textContent = cabinTypeLabels[cabinType] || cabinType || 'Not specified';
                 document.getElementById('view_deck').textContent = deck;
-                document.getElementById('view_cost').textContent = cost;
+                document.getElementById('view_cost').textContent = isNaN(parseFloat(cost)) ? cost : '$' + cost;
 
                 // Format rating with stars
                 let ratingDisplay = '';

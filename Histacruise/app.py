@@ -480,6 +480,10 @@ class IndustryNews(db.Model):
         return f'<IndustryNews {self.title[:30]}...>'
 
 
+# Written-in example deals. The second name is what older versions saved.
+SAMPLE_DEAL_SOURCES = ('Sample deal', 'Histacruise Deals')
+
+
 class CruiseDeal(db.Model):
     """Tracked cruise deals and pricing."""
     __tablename__ = 'cruise_deal'
@@ -504,6 +508,10 @@ class CruiseDeal(db.Model):
 
     cruiseline_rel = db.relationship('CruiseLine', backref='deals')
     ship_rel = db.relationship('Ship', backref='deals')
+
+    @property
+    def is_sample(self):
+        return self.source_name in SAMPLE_DEAL_SOURCES
 
     def __repr__(self):
         return f'<CruiseDeal {self.title[:30]}... ${self.price}>'
@@ -533,6 +541,20 @@ class ShipSpecification(db.Model):
     data_source = db.Column(db.String(100), nullable=True)
 
     ship = db.relationship('Ship', backref=db.backref('specifications', uselist=False))
+
+    def facts(self):
+        """The details worth showing, as (label, text) pairs."""
+        rows = [
+            ('Completed', self.year_built and str(self.year_built)),
+            ('Class', self.ship_class),
+            ('Builder', self.builder),
+            ('Guests', self.passenger_capacity and f'{self.passenger_capacity:,}'),
+            ('Crew', self.crew_capacity and f'{self.crew_capacity:,}'),
+            ('Decks', self.deck_count and str(self.deck_count)),
+            ('Length', self.length_meters and f'{self.length_meters:,.0f} m'),
+            ('Gross tonnage', self.gross_tonnage and f'{self.gross_tonnage:,}'),
+        ]
+        return [row for row in rows if row[1]]
 
     def __repr__(self):
         return f'<ShipSpecification ship_id={self.ship_id}>'
@@ -1004,29 +1026,26 @@ def home():
 
     # Get stock chart data (last 30 days)
     chart_data = {'labels': [], 'ccl': [], 'rcl': [], 'nclh': []}
-    ccl_prices = db.session.query(StockPrice).filter(
-        StockPrice.symbol == 'CCL'
-    ).order_by(StockPrice.date.asc()).limit(30).all()
-
-    for p in ccl_prices:
-        chart_data['labels'].append(p.date.strftime('%b %d'))
-        chart_data['ccl'].append(p.close_price)
-
-    for symbol in ['RCL', 'NCLH']:
-        prices = db.session.query(StockPrice).filter(
-            StockPrice.symbol == symbol
-        ).order_by(StockPrice.date.asc()).limit(30).all()
-        chart_data[symbol.lower()] = [p.close_price for p in prices]
+    days = sorted(row.date for row in db.session.query(StockPrice.date).distinct()
+                  .order_by(StockPrice.date.desc()).limit(30))
+    chart_data['labels'] = [day.strftime('%b %d') for day in days]
+    if days:
+        closes = {(p.symbol, p.date): p.close_price
+                  for p in StockPrice.query.filter(StockPrice.date >= days[0])}
+        for symbol in ['CCL', 'RCL', 'NCLH']:
+            chart_data[symbol.lower()] = [closes.get((symbol, day)) for day in days]
 
     # Get recent news
     news = db.session.query(IndustryNews).order_by(
         IndustryNews.published_at.desc().nullslast()
     ).limit(5).all()
 
-    # Get active deals
+    # Get active deals, real ones before samples
     deals = db.session.query(CruiseDeal).filter_by(
         is_active=True
-    ).order_by(CruiseDeal.scraped_at.desc()).limit(4).all()
+    ).order_by(
+        CruiseDeal.source_name.in_(SAMPLE_DEAL_SOURCES), CruiseDeal.scraped_at.desc()
+    ).limit(4).all()
 
     # Cruise countdown
     countdown_cruise = None
@@ -1049,6 +1068,22 @@ def home():
 @app.route('/about')
 def about():
     return render_template('about.html')
+
+def save_ports(cruise_id, port_ids):
+    """Save the stops in order. A port can appear again later, such as the return to the home port."""
+    wanted = [int(p) for p in port_ids if p.isdecimal()]
+    known = {row.id for row in db.session.query(Port.id).filter(Port.id.in_(wanted))}
+    stops = []
+    for port_id in wanted:
+        if port_id not in known:
+            continue
+        if stops and stops[-1] == port_id:
+            flash('The same port was listed twice in a row, so it was saved once.', 'warning')
+            continue
+        stops.append(port_id)
+    for order, port_id in enumerate(stops, 1):
+        db.session.add(CruisePort(cruise_id=cruise_id, port_id=port_id, visit_order=order))
+
 
 @app.route('/add_cruise', methods=['POST'])
 @login_required
@@ -1169,21 +1204,7 @@ def add_cruise():
     db.session.add(new_cruise)
     db.session.flush()  # Get the cruise ID before committing
 
-    # Handle ports - check for duplicates
-    port_ids = request.form.getlist('port_ids[]')
-    seen_ports = set()
-    for order, port_id in enumerate(port_ids, 1):
-        if port_id:
-            if port_id in seen_ports:
-                flash(f'Duplicate port removed from itinerary.', 'warning')
-                continue
-            seen_ports.add(port_id)
-            cruise_port = CruisePort(
-                cruise_id=new_cruise.cruiseid,
-                port_id=int(port_id),
-                visit_order=order
-            )
-            db.session.add(cruise_port)
+    save_ports(new_cruise.cruiseid, request.form.getlist('port_ids[]'))
 
     # Handle photo uploads
     photos = request.files.getlist('photos')
@@ -1230,6 +1251,13 @@ def delete_cruise(cruise_id):
 
     # Delete associated photos (DB records — BLOB data deleted automatically)
     CruisePhoto.query.filter_by(cruise_id=cruise_id).delete()
+
+    # Clear everything else that points at this cruise
+    UserPreference.query.filter_by(countdown_cruise_id=cruise_id).update({'countdown_cruise_id': None})
+    SocialProfile.query.filter_by(sailing_status_cruise_id=cruise_id).update(
+        {'sailing_status_cruise_id': None, 'sailing_status': None})
+    SocialProfile.query.filter_by(favorite_cruise_id=cruise_id).update({'favorite_cruise_id': None})
+    SocialPost.query.filter_by(shared_cruise_id=cruise_id).update({'shared_cruise_id': None})
 
     # Delete associated cruise ports
     CruisePort.query.filter_by(cruise_id=cruise_id).delete()
@@ -1360,22 +1388,9 @@ def edit_cruise(cruise_id):
     cruise.rating = rating
     cruise.visibility = visibility
 
-    # Handle ports - remove old ones and add new (with duplicate check)
+    # Replace the old ports with the new list
     CruisePort.query.filter_by(cruise_id=cruise_id).delete()
-    port_ids = request.form.getlist('port_ids[]')
-    seen_ports = set()
-    for order, port_id in enumerate(port_ids, 1):
-        if port_id:
-            if port_id in seen_ports:
-                flash(f'Duplicate port removed from itinerary.', 'warning')
-                continue
-            seen_ports.add(port_id)
-            cruise_port = CruisePort(
-                cruise_id=cruise_id,
-                port_id=int(port_id),
-                visit_order=order
-            )
-            db.session.add(cruise_port)
+    save_ports(cruise_id, request.form.getlist('port_ids[]'))
 
     db.session.commit()
 
@@ -1395,7 +1410,11 @@ def history():
     current_countdown_id = (current_user.preferences.countdown_cruise_id
                             if current_user.preferences else None)
 
+    specs = ShipSpecification.query.filter(ShipSpecification.ship_id.in_({c.ship_id for c in cruises})).all()
+    ship_facts = {s.ship_id: s.facts() for s in specs}
+
     return render_template('history.html',
+                           ship_facts=ship_facts,
                            cruises=cruises,
                            cruiselines=cruiselines,
                            ships=ships,
@@ -1671,7 +1690,10 @@ def cruise_map():
                 'lat': port.latitude,
                 'lng': port.longitude
             })
-            port_visit_counts[port.name] = port_visit_counts.get(port.name, 0) + 1
+
+        # A round trip starts and ends at the same port, which is one visit.
+        for name in {p['name'] for p in ports_data}:
+            port_visit_counts[name] = port_visit_counts.get(name, 0) + 1
 
         map_data.append({
             'id': cruise.cruiseid,

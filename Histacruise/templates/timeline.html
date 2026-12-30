@@ -72,7 +72,7 @@
                     <div class="collage-badge">{{ _cabin_labels.get(cruise.cabin_type, cruise.cabin_type|title) }}</div>
                     {% endif %}
                     {% if cruise.cruise_ports|length > 0 %}
-                    <div class="collage-badge collage-badge-alt">{{ cruise.cruise_ports|length }} port{{ 's' if cruise.cruise_ports|length != 1 else '' }}</div>
+                    <div class="collage-badge collage-badge-alt">{{ cruise.cruise_ports|map(attribute='port_id')|unique|list|length }} port{{ 's' if cruise.cruise_ports|map(attribute='port_id')|unique|list|length != 1 else '' }}</div>
                     {% endif %}
                 </div>
                 {% endif %}
@@ -111,7 +111,7 @@
                             <h4 style="color: #667eea; margin-bottom: 10px;">Cabin Details</h4>
                             <p><strong>Cabin Number:</strong> <span id="view_cabin"></span></p>
                             <p><strong>Deck:</strong> <span id="view_deck"></span></p>
-                            <p><strong>Total Cost:</strong> $<span id="view_cost"></span></p>
+                            <p><strong>Total Cost:</strong> <span id="view_cost"></span></p>
                             <p><strong>Rating:</strong> <span id="view_rating"></span></p>
                         </div>
                     </div>
@@ -220,7 +220,7 @@
                 document.getElementById('view_duration').textContent = duration;
                 document.getElementById('view_cabin').textContent = cabinNumber;
                 document.getElementById('view_deck').textContent = deck;
-                document.getElementById('view_cost').textContent = cost;
+                document.getElementById('view_cost').textContent = isNaN(parseFloat(cost)) ? cost : '$' + cost;
 
                 // Format rating with stars
                 let ratingDisplay = '';

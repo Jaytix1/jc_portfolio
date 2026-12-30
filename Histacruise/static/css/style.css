@@ -8,7 +8,7 @@
 /* ===== BODY & CONTAINER ===== */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-image: url('/static/images/beach_backdrop.jpg');
+    background-image: url('/static/images/beach_backdrop.webp');
     background-size: cover;
     background-position: center;
     min-height: 100vh;
@@ -3596,6 +3596,17 @@ body.dark-mode .hero-cta-message {
     margin-top: 3px;
 }
 
+.deal-sample {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #fff3cd;
+    color: #664d03;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
 .deal-source {
     color: #999;
     font-size: 0.75em;
@@ -7080,4 +7091,30 @@ body.dark-mode .countdown-banner {
 
 body.dark-mode .countdown-toast {
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* ===== SHIP DETAILS AND MAP NOTE ===== */
+.ship-source, .map-note { color: #666; font-size: 0.85em; margin-top: 6px; }
+body.dark-mode .ship-source, body.dark-mode .map-note { color: #aaa; }
+.table-scroll { overflow-x: auto; }
+.photo-gallery .no-photos { grid-column: 1 / -1; }
+
+/* ===== PHONES ===== */
+.banner, .smallbanner { height: auto; }
+
+@media (max-width: 650px) {
+    body { padding: 8px; }
+    .container { padding: 14px; }
+    h1 { font-size: 1.7em; }
+    nav { padding: 10px; }
+    nav a, .nav-links a, nav form.nav-logout button[type="submit"] { padding: 9px 10px; font-size: 0.9rem; }
+    .nav-links { justify-content: flex-start; gap: 6px; }
+    .zigzag-section { margin: 20px 0; padding: 16px; }
+    .zigzag-content { gap: 20px; }
+    .zigzag-visual, .zigzag-text { width: 100%; }
+    input, select, textarea { font-size: 16px; }
+    .history-filters-inline { flex: 1 1 100%; flex-wrap: wrap; }
+    .history-filters-inline > * { flex: 1 1 130px; min-width: 0; max-width: none; }
+    .price-sample-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .price-card { min-width: 0; padding: 14px 10px; overflow-wrap: anywhere; }
 }

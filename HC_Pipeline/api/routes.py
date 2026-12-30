@@ -209,7 +209,8 @@ def get_deals():
         'cabin_type': d.cabin_type,
         'region': d.destination_region,
         'url': d.source_url,
-        'source': d.source_name
+        'source': d.source_name,
+        'is_sample': d.is_sample
     } for d in deals])
 
 

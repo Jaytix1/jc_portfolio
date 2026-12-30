@@ -83,7 +83,7 @@ class DealsCollector(BaseCollector):
         Returns:
             bool: True on success, False on failure
         """
-        from Histacruise.app import CruiseDeal, CruiseLine
+        from Histacruise.app import CruiseDeal, CruiseLine, SAMPLE_DEAL_SOURCES
 
         self.reset_stats()
         self.logger.info(f"Starting deals collection")
@@ -110,8 +110,14 @@ class DealsCollector(BaseCollector):
                     self.logger.error(f"Error scraping {source['name']}: {e}")
                     self.stats['errors'] += 1
 
-        # Always add sample deals to ensure good content (sites often use JS)
-        self._generate_sample_deals(CruiseDeal, cruiselines)
+        # Many cruise sites can't be read automatically. Samples fill in only when no real deal is
+        # available, and the site labels them as samples.
+        self.db.flush()
+        real = self.db.query(CruiseDeal).filter(
+            CruiseDeal.is_active == True, CruiseDeal.source_name.notin_(SAMPLE_DEAL_SOURCES)
+        ).first()
+        if not real:
+            self._generate_sample_deals(CruiseDeal, cruiselines)
 
         self.db.commit()
         self.logger.info(
@@ -404,7 +410,7 @@ class DealsCollector(BaseCollector):
         }
 
     def _generate_sample_deals(self, CruiseDeal, cruiselines: dict):
-        """Generate sample deals when scraping fails (for demo purposes)."""
+        """Add clearly labeled example deals when no real ones are available."""
         self.logger.info("Generating sample deals for demonstration")
 
         sample_deals = [
@@ -541,7 +547,7 @@ class DealsCollector(BaseCollector):
                 departure_port=deal_data.get('departure_port'),
                 cabin_type=deal_data['cabin_type'],
                 source_url=deal_data.get('url'),
-                source_name='Histacruise Deals',
+                source_name='Sample deal',
                 is_active=True
             )
             self.db.add(deal)
