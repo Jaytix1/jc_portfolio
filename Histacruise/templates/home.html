@@ -3,23 +3,39 @@
 {% block title %}Home{% endblock %}
 
 {% block banner %}
-<img src="{{ url_for('static', filename='images/homebanner.webp') }}" class="banner" alt="Histacruise" width="1536" height="1024" style="display: block; margin-left: auto; margin-right: auto;">
+<div class="sky">
+    <div class="copy">
+        {% if not current_user.is_authenticated %}
+        <h1>Every night at sea, on record</h1>
+        <p>Log your cruises, map the routes and share them with other cruisers.</p>
+        <div class="choices">
+            <a href="{{ url_for('register') }}" class="btn-primary">Sign up free</a>
+            <a href="{{ url_for('login') }}" class="next">Log in</a>
+        </div>
+        {% elif ship.nights %}
+        <h1>{{ ship.nights }} night{{ '' if ship.nights == 1 else 's' }} on board</h1>
+        <p>One lit window for every {{ 'night' if ship.per == 1 else ship.per ~ ' nights' }} at sea.</p>
+        <a href="{{ url_for('history') }}" class="next">See my cruises</a>
+        {% else %}
+        <h1>Welcome aboard</h1>
+        <p>Add a cruise you have sailed and the windows light up.</p>
+        <a href="{{ url_for('history') }}" class="next">Add a cruise</a>
+        {% endif %}
+    </div>
+    <svg class="ship" viewBox="-10 -60 1090 470" role="img" aria-label="A cruise ship with {{ ship.lit }} lit window{{ '' if ship.lit == 1 else 's' }}">
+        <path d="M250 38h84l-14-88h-54z" fill="#F56A0A"/><path d="M261-18h65l-6-32h-54z" fill="#0A2A66"/><path d="M400 38h84l-14-88h-54z" fill="#F56A0A"/><path d="M411-18h65l-6-32h-54z" fill="#0A2A66"/>
+        <path d="M120 36H660q46 0 74 48H100z" fill="#fff"/><path d="M84 90H770q44 0 72 48H64z" fill="#fff"/><path d="M40 144H866q44 0 76 48H20z" fill="#fff"/>
+        <path d="M-10 198H1070Q1010 330 900 410H40Q-6 320-10 198z" fill="#0A2A66"/><path d="M-10 198H1070q-8 18-17 34H-8z" fill="#F56A0A"/>
+        {% for i in range(14) %}<circle cx="{{ 60 + i * 62 }}" cy="264" r="9" fill="#7FA6EE"/>{% endfor %}
+        {% for w in ship.windows %}
+        <rect x="{{ w.x }}" y="{{ w.y }}" width="20" height="22" rx="5" {% if w.tone is none %}fill="#24427F"/>{% else %}class="lit" style="animation-delay:{{ loop.index0 * 22 }}ms" fill="{{ '#FF7A1A' if w.tone else '#FFB21A' }}">{% if w.title %}<title>{{ w.title }}</title>{% endif %}</rect>{% endif %}
+        {% endfor %}
+    </svg>
+    <svg class="waves" viewBox="0 0 1440 76" preserveAspectRatio="none" aria-hidden="true"><path fill="#1B74E8" d="M0 22q90-26 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0v54H0z"/><path class="shore" d="M0 52q120 22 240 0t240 0 240 0 240 0 240 0 240 0v24H0z"/></svg>
+</div>
 {% endblock %}
 
 {% block content %}
-    <h1 style="text-align: center;">WELCOME TO HISTACRUISE</h1>
-    <p class="home-intro">Your ultimate cruise statistic tracker! Track your adventures at sea and stay up to date with the cruise industry.</p>
-
-    {% if not current_user.is_authenticated %}
-    <div class="hero-cta">
-        <p class="hero-cta-message">Ready to log your voyages, track your spending, and connect with fellow cruisers? Join for free — your next adventure starts here.</p>
-        <div class="hero-cta-buttons">
-            <a href="{{ url_for('register') }}" class="btn-primary hero-cta-btn">Sign Up Free</a>
-            <a href="{{ url_for('login') }}" class="btn-secondary hero-cta-btn">Already a Member? Log In</a>
-        </div>
-    </div>
-    {% endif %}
-
     {% if current_user.is_authenticated and countdown_cruise %}
     <div class="countdown-banner" id="countdownBanner">
         <div class="countdown-info">
@@ -278,74 +294,36 @@
 document.addEventListener('DOMContentLoaded', function() {
     const ctx = document.getElementById('stockChart');
     if (ctx) {
+        // Percent change puts all three on one scale, since their prices differ so much.
+        const change = prices => {
+            const first = prices.find(p => p !== null);
+            return prices.map(p => p === null ? null : (p / first - 1) * 100);
+        };
+        const signed = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+        const line = (label, prices, i) => ({
+            label, prices, data: change(prices), borderColor: chartColor(i), backgroundColor: chartColor(i),
+            borderWidth: 2, pointRadius: 0, pointHitRadius: 12, tension: 0.2, spanGaps: true
+        });
         new Chart(ctx, {
             type: 'line',
             data: {
                 labels: {{ chart_data.labels | tojson }},
                 datasets: [
-                    {
-                        label: 'CCL',
-                        data: {{ chart_data.ccl | tojson }},
-                        borderColor: '#667eea',
-                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
-                        tension: 0.3,
-                        fill: false,
-                        yAxisID: 'y'
-                    },
-                    {
-                        label: 'RCL',
-                        data: {{ chart_data.rcl | tojson }},
-                        borderColor: '#28a745',
-                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
-                        tension: 0.3,
-                        fill: false,
-                        yAxisID: 'y1'
-                    },
-                    {
-                        label: 'NCLH',
-                        data: {{ chart_data.nclh | tojson }},
-                        borderColor: '#ffc107',
-                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
-                        tension: 0.3,
-                        fill: false,
-                        yAxisID: 'y'
-                    }
+                    line('CCL', {{ chart_data.ccl | tojson }}, 0),
+                    line('RCL', {{ chart_data.rcl | tojson }}, 1),
+                    line('NCLH', {{ chart_data.nclh | tojson }}, 2)
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: {
-                        position: 'bottom'
-                    }
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Price change over the last {{ chart_data.labels | length }} trading days' },
+                    tooltip: { callbacks: { label: c => `${c.dataset.label} ${signed(c.parsed.y)}, $${c.dataset.prices[c.dataIndex].toFixed(2)}` } }
                 },
-                scales: {
-                    y: {
-                        type: 'linear',
-                        position: 'left',
-                        beginAtZero: false,
-                        title: {
-                            display: true,
-                            text: 'CCL / NCLH ($)'
-                        },
-                        grid: {
-                            drawOnChartArea: true
-                        }
-                    },
-                    y1: {
-                        type: 'linear',
-                        position: 'right',
-                        beginAtZero: false,
-                        title: {
-                            display: true,
-                            text: 'RCL ($)'
-                        },
-                        grid: {
-                            drawOnChartArea: false
-                        }
-                    }
-                }
+                scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } }, y: { ticks: { callback: signed } } }
             }
         });
     }

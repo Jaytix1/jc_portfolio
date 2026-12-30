@@ -100,8 +100,8 @@ class FeatureTests(SecurityTests):
         self.assertEqual(labels.count(',') + 1, 30)
         self.assertIn('Feb 14', labels)
         self.assertNotIn('Jan 01', labels)
-        self.assertRegex(page, r'data: \[15\.0,.*44\.0\]')
-        self.assertRegex(page, r'data: \[15\.0,.*43\.0, null\]')
+        self.assertRegex(page, r"line\('CCL', \[15\.0,.*44\.0\]")
+        self.assertRegex(page, r"line\('RCL', \[15\.0,.*43\.0, null\]")
 
     def test_sample_deals_are_labeled_and_last(self):
         now = datetime(2026, 1, 1)
@@ -156,6 +156,18 @@ class FeatureTests(SecurityTests):
         hc.db.session.commit()
         self.assertIn('["Guests", "5,518"]', self.get(self.sign_in('ann')[0], '/history').get_data(as_text=True))
 
+    def test_ship_lights_one_window_per_night(self):
+        def cruise(start, nights):
+            return hc.CruiseHistory(begindate=start, enddate=start + timedelta(days=nights), ship=hc.Ship(name='A Ship'))
+        today = datetime.now().date()
+        ship = hc.ship_windows([cruise(today + timedelta(days=9), 7), cruise(today - timedelta(days=3), 7), cruise(date(2020, 1, 1), 5)])
+        self.assertEqual((ship['nights'], ship['lit'], ship['per'], len(ship['windows'])), (8, 8, 1, 60))
+        self.assertEqual(ship['windows'][0]['title'], 'A Ship, Jan 2020')
+        long = hc.ship_windows([cruise(date(2020, 1, 1), 130)])
+        self.assertEqual((long['nights'], long['per'], long['lit']), (130, 3, 44))
+        self.assertEqual(hc.ship_windows([])['lit'], 0)
+        hc.db.session.rollback()
+
     def test_first_reaction_has_a_counter(self):
         hc.db.session.add(hc.SocialPost(user_id=self.ann, content='Hello'))
         hc.db.session.commit()
@@ -164,7 +176,7 @@ class FeatureTests(SecurityTests):
     def test_pages_fit_phones(self):
         page = self.get(hc.app.test_client(), '/').get_data(as_text=True)
         self.assertIn('name="viewport"', page)
-        self.assertLess(page.index('</head>'), page.index('homebanner.webp'))
+        self.assertLess(page.index('</head>'), page.index('class="sky"'))
         for picture in set(re.findall(r'/static/(images/[\w/]+\.\w+)', page)):
             self.assertEqual(self.get(hc.app.test_client(), '/static/' + picture).status_code, 200, picture)
 

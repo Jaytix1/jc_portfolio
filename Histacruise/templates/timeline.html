@@ -95,10 +95,10 @@
                 <span class="close-modal" id="closeViewModal">&times;</span>
                 <h3>Cruise Details</h3>
 
-                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                <div style="background: var(--pale); padding: 20px; border-radius: 10px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
                         <div>
-                            <h4 style="color: #667eea; margin-bottom: 10px;">Basic Information</h4>
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Basic Information</h4>
                             <p><strong>Cruise Line:</strong> <span id="view_cruiseline"></span></p>
                             <p><strong>Ship:</strong> <span id="view_ship"></span></p>
                             <p><strong>Region:</strong> <span id="view_region"></span></p>
@@ -108,7 +108,7 @@
                         </div>
 
                         <div>
-                            <h4 style="color: #667eea; margin-bottom: 10px;">Cabin Details</h4>
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Cabin Details</h4>
                             <p><strong>Cabin Number:</strong> <span id="view_cabin"></span></p>
                             <p><strong>Deck:</strong> <span id="view_deck"></span></p>
                             <p><strong>Total Cost:</strong> <span id="view_cost"></span></p>
@@ -118,20 +118,20 @@
 
                     <!-- Ports Section -->
                     <div style="margin-top: 20px;">
-                        <h4 style="color: #667eea; margin-bottom: 10px;">Ports Visited</h4>
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Ports Visited</h4>
                         <div id="view_ports" class="ports-list">
                             <span class="no-ports">No ports recorded</span>
                         </div>
                     </div>
 
                     <div style="margin-top: 20px;">
-                        <h4 style="color: #667eea; margin-bottom: 10px;">Notes & Memories</h4>
-                        <div style="background: white; padding: 15px; border-radius: 8px; min-height: 100px; white-space: pre-wrap;" id="view_notes"></div>
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Notes & Memories</h4>
+                        <div style="background: var(--page); padding: 15px; border-radius: 8px; min-height: 100px; white-space: pre-wrap;" id="view_notes"></div>
                     </div>
 
                     <!-- Photo Gallery Section -->
                     <div class="photo-gallery-section" style="margin-top: 20px;">
-                        <h4 style="color: #667eea; margin-bottom: 10px;">Photos</h4>
+                        <h4 style="color: var(--accent); margin-bottom: 10px;">Photos</h4>
                         <div id="viewPhotoGallery" class="photo-gallery"></div>
                     </div>
                 </div>
@@ -252,7 +252,7 @@
                     .then(response => response.json())
                     .then(ports => {
                         if (!ports || ports.length === 0 || ports.error) {
-                            container.innerHTML = '<span class="no-ports" style="color: #999;">No ports recorded</span>';
+                            container.innerHTML = '<span class="no-ports" style="color: var(--soft);">No ports recorded</span>';
                         } else {
                             container.innerHTML = ports.map((port, index) => `
                                 <span class="port-badge">
@@ -263,7 +263,7 @@
                         }
                     })
                     .catch(err => {
-                        container.innerHTML = '<span class="no-ports" style="color: #999;">No ports recorded</span>';
+                        container.innerHTML = '<span class="no-ports" style="color: var(--soft);">No ports recorded</span>';
                     });
             }
 

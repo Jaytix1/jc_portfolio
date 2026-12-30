@@ -993,6 +993,22 @@ def serve_upload(category, filename):
     return response
 
 
+def ship_windows(cruises):
+    """The homepage ship: one lit window for each night already sailed, oldest cruise first."""
+    today = datetime.now().date()
+    lit = []
+    for number, cruise in enumerate(sorted(cruises, key=lambda c: c.begindate)):
+        nights = (min(cruise.enddate, today) - cruise.begindate).days
+        lit += [(number % 2, f"{cruise.ship.name}, {cruise.begindate.strftime('%b %Y')}")] * max(0, nights)
+    seats = [(78 + i * 35, 156) for i in range(22)] + [(112 + i * 32, 102) for i in range(20)] \
+        + [(146 + i * 28, 48) for i in range(18)]
+    per = max(1, -(-len(lit) // len(seats)))  # long histories share windows
+    shown = lit[::per]
+    windows = [{'x': x, 'y': y, 'tone': shown[i][0] if i < len(shown) else None,
+                'title': shown[i][1] if i < len(shown) else None} for i, (x, y) in enumerate(seats)]
+    return {'nights': len(lit), 'per': per, 'lit': len(shown), 'windows': windows}
+
+
 @app.route('/')
 def home():
     # Fetch pipeline data for homepage
@@ -1057,7 +1073,17 @@ def home():
             countdown_cruise = cc
             countdown_days = (cc.begindate - date.today()).days
 
+    if current_user.is_authenticated:
+        ship = ship_windows(CruiseHistory.query.filter_by(user_id=current_user.id).all())
+    else:
+        # Visitors see the ship with every window lit
+        ship = ship_windows([])
+        for i, window in enumerate(ship['windows']):
+            window['tone'] = i // 7 % 2
+        ship['lit'] = len(ship['windows'])
+
     return render_template('home.html',
+                          ship=ship,
                           stocks=stocks_data,
                           chart_data=chart_data,
                           news=news,
@@ -1706,8 +1732,8 @@ def cruise_map():
 
     # Generate colors for cruise lines
     cruiselines = list(set(c['cruiseline'] for c in map_data))
-    colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#00c9ff', '#92fe9d']
-    cruiseline_colors = {line: colors[i % len(colors)] for i, line in enumerate(cruiselines)}
+    colors = ['#0E4FC4', '#F56A0A', '#00917F', '#B98600', '#B5388F', '#4E8A2E', '#7457D9', '#D1405F']
+    cruiseline_colors = {line: colors[i % len(colors)] for i, line in enumerate(sorted(cruiselines))}
 
     # Most visited ports
     most_visited = sorted(port_visit_counts.items(), key=lambda x: x[1], reverse=True)[:10]

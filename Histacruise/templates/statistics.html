@@ -148,7 +148,7 @@
                                     a 15.9155 15.9155 0 0 1 0 31.831
                                     a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"
-                                    stroke="{{ '#dc3545' if percentage > 100 else '#667eea' }}"
+                                    stroke="{{ '#C5301C' if percentage > 100 else 'var(--accent)' }}"
                                     stroke-width="3"
                                     stroke-dasharray="{{ [percentage, 100] | min }}, 100"/>
                             </svg>
@@ -367,7 +367,7 @@
     <script>
         {% if total_cruises > 0 %}
         // Color palette
-        const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#00c9ff', '#92fe9d', '#ff9a9e', '#fecfef'];
+        const colors = Array.from({ length: 40 }, (_, i) => chartColor(i));
 
         {% if years %}
         // Cruises Over Time Line Chart
@@ -378,11 +378,11 @@
                 datasets: [{
                     label: 'Cruises',
                     data: {{ cruises_over_time | tojson }},
-                    borderColor: '#667eea',
-                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderColor: chartColor(0),
+                    backgroundColor: chartColor(0) + '1A',
                     fill: true,
                     tension: 0.3,
-                    pointBackgroundColor: '#667eea',
+                    pointBackgroundColor: chartColor(0),
                     pointRadius: 5
                 }]
             },
@@ -403,11 +403,11 @@
                 datasets: [{
                     label: 'Total Spending ($)',
                     data: {{ costs_over_time | tojson }},
-                    borderColor: '#764ba2',
+                    borderColor: chartColor(1),
                     backgroundColor: 'rgba(118, 75, 162, 0.1)',
                     fill: true,
                     tension: 0.3,
-                    pointBackgroundColor: '#764ba2',
+                    pointBackgroundColor: chartColor(1),
                     pointRadius: 5
                 }]
             },
@@ -450,7 +450,7 @@
                 datasets: [{
                     label: 'Number of Cruises',
                     data: {{ region_counts.values() | list | tojson }},
-                    backgroundColor: '#667eea'
+                    backgroundColor: chartColor(0)
                 }]
             },
             options: {
@@ -497,7 +497,7 @@
                 labels: {{ cabin_type_counts.keys() | list | tojson }},
                 datasets: [{
                     data: {{ cabin_type_counts.values() | list | tojson }},
-                    backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a']
+                    backgroundColor: colors
                 }]
             },
             options: {

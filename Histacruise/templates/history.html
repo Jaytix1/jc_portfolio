@@ -281,7 +281,7 @@
                             Ports Visited
                             <span id="addPortCount" class="port-count-badge">0</span>
                         </div>
-                        <p style="color: #888; font-size: 0.82em; margin-bottom: 8px;">Search and add ports, drag to reorder</p>
+                        <p style="color: var(--soft); font-size: 0.82em; margin-bottom: 8px;">Search and add ports, drag to reorder</p>
 
                         <div id="addPortsContainer" class="ports-container">
                             <!-- First port entry will be added by JS -->
@@ -435,7 +435,7 @@
                             Ports Visited
                             <span id="editPortCount" class="port-count-badge">0</span>
                         </div>
-                        <p style="color: #888; font-size: 0.82em; margin-bottom: 8px;">Search and add ports, drag to reorder</p>
+                        <p style="color: var(--soft); font-size: 0.82em; margin-bottom: 8px;">Search and add ports, drag to reorder</p>
 
                         <div id="editPortsContainer" class="ports-container">
                             <!-- Ports will be populated by JavaScript -->
@@ -516,7 +516,7 @@
                             </div>
                             <input type="file" id="editPhotosInput" multiple accept="image/png,image/jpeg,image/gif,image/webp" style="display:none;">
                             <input type="file" id="editFolderInput" webkitdirectory multiple accept="image/png,image/jpeg,image/gif,image/webp" style="display:none;">
-                            <span id="editUploadStatus" style="display:none; font-size: 0.85em; color: #667eea; margin-top: 6px;"></span>
+                            <span id="editUploadStatus" style="display:none; font-size: 0.85em; color: var(--accent); margin-top: 6px;"></span>
                         </div>
                     </div>
                 </div>
@@ -542,7 +542,7 @@
             </div>
             <div class="create-post-divider"></div>
 
-            <div class="add-cruise-columns" style="padding: 0 5px;">
+            <div class="add-cruise-columns" style="padding: 0 20px;">
                 <!-- LEFT COLUMN: Basic Info -->
                 <div class="add-cruise-col-left">
                     <div class="add-cruise-section-header">Basic Information</div>
@@ -589,9 +589,9 @@
                                 <polyline points="21 15 16 10 5 21"></polyline>
                             </svg>
                             <p class="upload-label">Click or drag &amp; drop photos</p>
-                            <p style="font-size:0.8em; color:#aaa; margin-top:4px;">or <a class="folder-upload-link" onclick="event.stopPropagation();document.getElementById('viewFolderInput').click()">upload a folder</a></p>
+                            <p style="font-size:0.8em; color:var(--soft); margin-top:4px;">or <a class="folder-upload-link" onclick="event.stopPropagation();document.getElementById('viewFolderInput').click()">upload a folder</a></p>
                         </div>
-                        <span id="viewUploadStatus" style="display:none; font-size: 0.85em; color: #667eea; margin-top: 6px;"></span>
+                        <span id="viewUploadStatus" style="display:none; font-size: 0.85em; color: var(--accent); margin-top: 6px;"></span>
                     </div>
                 </div>
             </div>
@@ -1409,7 +1409,7 @@
                     .then(response => response.json())
                     .then(ports => {
                         if (!ports || ports.length === 0 || ports.error) {
-                            container.innerHTML = '<span class="no-ports" style="color: #999;">No ports recorded</span>';
+                            container.innerHTML = '<span class="no-ports" style="color: var(--soft);">No ports recorded</span>';
                         } else {
                             container.innerHTML = ports.map((port, index) => `
                                 <span class="port-badge">
@@ -1420,7 +1420,7 @@
                         }
                     })
                     .catch(err => {
-                        container.innerHTML = '<span class="no-ports" style="color: #999;">No ports recorded</span>';
+                        container.innerHTML = '<span class="no-ports" style="color: var(--soft);">No ports recorded</span>';
                     });
             }
 
@@ -1545,7 +1545,7 @@
                     if (statusEl) {
                         statusEl.textContent = err.message || 'Upload failed';
                         statusEl.style.color = '#dc3545';
-                        setTimeout(function() { statusEl.style.display = 'none'; statusEl.style.color = '#667eea'; }, 3000);
+                        setTimeout(function() { statusEl.style.display = 'none'; statusEl.style.color = 'var(--accent)'; }, 3000);
                     }
                     fileInput.value = '';
                 });

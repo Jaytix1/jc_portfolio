@@ -68,7 +68,7 @@
         // Generate year colors
         const years = [...new Set(mapData.map(c => c.year))].sort();
         const yearColors = {};
-        const yearColorPalette = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#00c9ff', '#92fe9d'];
+        const yearColorPalette = ['#0E4FC4', '#F56A0A', '#00917F', '#B98600', '#B5388F', '#4E8A2E', '#7457D9', '#D1405F'];
         years.forEach((year, i) => {
             yearColors[year] = yearColorPalette[i % yearColorPalette.length];
         });
@@ -96,9 +96,9 @@
             mapData.forEach(cruise => {
                 let color;
                 if (colorBy === 'cruiseline') {
-                    color = cruiselineColors[cruise.cruiseline] || '#667eea';
+                    color = cruiselineColors[cruise.cruiseline] || '#0E4FC4';
                 } else {
-                    color = yearColors[cruise.year] || '#667eea';
+                    color = yearColors[cruise.year] || '#0E4FC4';
                 }
 
                 // Draw route polyline

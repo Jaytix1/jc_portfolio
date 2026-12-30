@@ -91,6 +91,14 @@ Status: committed and pushed to GitHub on 2026-12-30.
 - Also fixed: a script error on a post's first reaction, "$Not specified" as a cost, and the squeezed "No photos yet" message
 - New `Histacruise/tests/test_features.py`: 10 tests. All 29 tests pass
 
+### Histacruise Python app: On Board look
+- The full app now matches the browser demo: white pages, blue, navy and orange, Nunito Sans, the same logo and header
+- The homepage ship lights one window for every night the member has sailed. Visitors see it fully lit
+- Light and dark mode both redone, in the new `Histacruise/static/css/onboard.css` and recolored `style.css`
+- Chart and map colors chosen to stay distinct for color-blind readers. Map colors no longer shuffle between visits
+- Stock chart shows percent change on one scale, instead of prices on two
+- Checked in both modes at phone and desktop width. 30 tests pass
+
 ### Open items
 - [x] Histacruise demo, security changes and corrected case study published
 - [x] Histacruise: old uploaded files removed, and new uploads are ignored by Git
