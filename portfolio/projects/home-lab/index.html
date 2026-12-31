@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Joshua Cundiff's home lab: a Windows Server 2025 Active Directory domain in VirtualBox, with users, groups, file share permissions and help desk tasks">
+    <title>Home Lab: Windows Server and Active Directory | Joshua Cundiff</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <style>
+        .project-hero { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 120px 20px 80px; }
+        .project-hero-content { text-align: center; position: relative; z-index: 1; max-width: 900px; }
+        .project-hero-label { margin-bottom: 1rem; }
+        .project-hero-title { margin-bottom: 1.5rem; }
+        .project-hero-subtitle { font-size: 1.25rem; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+        .project-tech-stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+        .tech-badge { background: rgba(76, 201, 192, 0.1); color: #4CC9C0; padding: 0.5rem 1rem; border-radius: 25px; font-size: 0.9rem; border: 1px solid rgba(76, 201, 192, 0.3); }
+
+        .project-content { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+        .process-section { margin-bottom: 4rem; }
+        .process-title { color: #F5FAFA; margin-bottom: 1.5rem; }
+        .process-content { background: #0C2939; padding: 2rem; border: 1px solid transparent; }
+        .process-content p { color: #C3D3DB; line-height: 1.8; }
+        .lab-diagram { display: block; width: 100%; max-width: 760px; margin: 0 auto 2rem; border-radius: 32px; }
+
+        .lab-list { list-style: none; margin: 0; padding: 0; }
+        .lab-list li { color: #C3D3DB; line-height: 1.7; padding: 0.6rem 0 0.6rem 1.6rem; position: relative; }
+        .lab-list li::before { content: ''; position: absolute; left: 3px; top: 1.25em; width: 7px; height: 7px; border-radius: 50%; background: #4CC9C0; }
+        .lab-list strong { color: #F5FAFA; font-weight: 500; }
+        ol.lab-list { counter-reset: step; }
+        ol.lab-list li { counter-increment: step; padding-left: 2.2rem; }
+        ol.lab-list li::before { content: counter(step) "."; top: 0.6rem; left: 0; width: auto; height: auto; background: none; color: #4CC9C0; font-weight: 500; }
+
+        .in-progress .process-content { background: transparent; border: 2px dashed #4CC9C0 !important; }
+        .in-progress .lab-list { margin-top: 0.75rem; }
+        .in-progress .lab-list li::before { background: none; border: 2px solid #4CC9C0; }
+
+        @media (max-width: 768px) {
+            .project-content { padding: 2rem 1rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/case-study.css">
+</head>
+<body class="case-study">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../../index.html" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>JC<span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../../index.html#projects" class="nav-link">All Projects</a></li>
+                <li class="nav-item"><a href="../../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <p class="project-hero-label">IT support and systems administration</p>
+            <h1 class="project-hero-title">Home Lab: Windows Server and Active Directory</h1>
+            <p class="project-hero-subtitle">
+                A Windows Server 2025 domain running in VirtualBox, built for hands-on practice with user accounts,
+                security groups, file share permissions, and routine help desk tasks.
+            </p>
+            <div class="project-tech-stack">
+                <span class="tech-badge">Windows Server 2025</span>
+                <span class="tech-badge">Active Directory</span>
+                <span class="tech-badge">DNS</span>
+                <span class="tech-badge">File Permissions</span>
+                <span class="tech-badge">VirtualBox</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="project-content">
+
+        <section class="process-section">
+            <h2 class="process-title">The environment</h2>
+            <img class="lab-diagram" src="images/lab-diagram.svg" alt="Diagram: DC01 runs in VirtualBox as the domain controller and DNS server for lab.local. A test user in the Lab Users organizational unit belongs to the Sales security group, which has access to the Sales shared folder.">
+            <div class="process-content">
+                <ul class="lab-list">
+                    <li><strong>Server:</strong> Windows Server 2025 (Desktop Experience) in a VirtualBox virtual machine, named DC01</li>
+                    <li><strong>Domain:</strong> lab.local, with DC01 as the domain controller and DNS server</li>
+                    <li><strong>Structure:</strong> an organizational unit called Lab Users to hold test accounts</li>
+                    <li><strong>Accounts and access:</strong> a test user, a Sales security group, and a Sales shared folder with group-based read and write access</li>
+                    <li><strong>Rollback:</strong> VirtualBox snapshots taken at each milestone</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <h2 class="process-title">How it was set up</h2>
+            <div class="process-content">
+                <ol class="lab-list">
+                    <li>Created the virtual machine and installed Windows Server 2025 with the desktop experience.</li>
+                    <li>Renamed the server to DC01 and took a clean-install snapshot.</li>
+                    <li>Installed the Active Directory Domain Services role and promoted the server to a domain controller for lab.local, using two PowerShell commands.</li>
+                    <li>Signed in as the domain administrator and created the organizational unit, user, group, and shared folder.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <h2 class="process-title">Support tasks practiced</h2>
+            <div class="process-content">
+                <!-- COMPLETED: finished "In progress" items can move into this list -->
+                <ul class="lab-list">
+                    <li><strong>New user setup:</strong> created an account with a temporary password that must be changed at first sign-in</li>
+                    <li><strong>Password reset and account unlock:</strong> done from Active Directory Users and Computers</li>
+                    <li><strong>Group membership:</strong> added a user to a security group to grant access</li>
+                    <li><strong>File share permissions:</strong> shared a folder and gave access to a group rather than to individual users</li>
+                    <li><strong>Offboarding:</strong> disabled and re-enabled an account, the usual first step when someone leaves</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- IN PROGRESS: move an item up only once it is finished; remove this section when it is empty.
+             The homepage card (portfolio/index.html) names these items too. -->
+        <section class="process-section in-progress" id="in-progress">
+            <h2 class="process-title">In progress</h2>
+            <div class="process-content">
+                <p>These parts of the lab are not finished yet.</p>
+                <ul class="lab-list">
+                    <li><strong>Group Policy:</strong> an account lockout rule</li>
+                    <li><strong>Windows client:</strong> a second virtual machine to join to the domain</li>
+                    <li><strong>PowerShell:</strong> scripts for creating users in bulk</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Designed &amp; Built by Joshua Cundiff</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="../../js/flow.js"></script>
+</body>
+</html>

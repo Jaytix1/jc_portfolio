@@ -108,7 +108,14 @@ Status: committed and pushed to GitHub on 2026-12-30.
 ### Contact form
 - One labeled test message sent from the live site on Dec 30, 2026. The site showed "Message sent!" and Formspree returned 200. Inbox delivery still to be confirmed
 
+### Home lab project
+- New case study `portfolio/projects/home-lab/`: Windows Server 2025 and Active Directory in VirtualBox, with a diagram. Content comes from Joshua's home lab write-up
+- Homepage: new project card, and an "IT and systems" skills group. README: new project entry
+- A marked "In progress" section holds Group Policy (account lockout), the Windows client and the PowerShell bulk user scripts. Move each one up only after Joshua confirms it is finished, and update the homepage card too
+- The resumes were not changed
+
 ### Open items
+- [ ] Home lab: Joshua to confirm the finished items on the morning of Dec 31
 - [x] Histacruise demo, security changes and corrected case study published
 - [x] Histacruise: old uploaded files removed, and new uploads are ignored by Git
 - [x] Histacruise: remaining Python app fixes (return port, stock chart, countdown delete, phone layout and others)

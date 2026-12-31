@@ -153,6 +153,7 @@ svg.icon { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .skills { padding-top: 0; }
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 48px; margin-top: 44px; }
 .skills h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.skills-grid > :last-child { grid-column: 1 / -1; }
 .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill-list li { padding: 5px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-size: .98rem; }
 

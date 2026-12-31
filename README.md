@@ -41,6 +41,13 @@ Focused analytical projects including a Customer Segmentation Analysis (2,000 re
 
 ---
 
+### [Home Lab](./portfolio/projects/home-lab) — Windows Server and Active Directory
+A Windows Server 2025 domain built in VirtualBox, with DNS, users, security groups, and group-based file share permissions. Used to practice help desk tasks such as password resets, account unlocks, and offboarding.
+
+`Windows Server 2025` `Active Directory` `DNS` `VirtualBox`
+
+---
+
 ## Tech Stack Overview
 
 | Area | Technologies |
