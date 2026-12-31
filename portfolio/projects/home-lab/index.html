@@ -84,8 +84,11 @@
                 <ul class="lab-list">
                     <li><strong>Server:</strong> Windows Server 2025 (Desktop Experience) in a VirtualBox virtual machine, named DC01</li>
                     <li><strong>Domain:</strong> lab.local, with DC01 as the domain controller and DNS server</li>
+                    <li><strong>Client:</strong> a Windows client virtual machine joined to lab.local</li>
                     <li><strong>Structure:</strong> an organizational unit called Lab Users to hold test accounts</li>
                     <li><strong>Accounts and access:</strong> a test user, a Sales security group, and a Sales shared folder with group-based read and write access</li>
+                    <li><strong>Policy:</strong> an account lockout policy set through Group Policy</li>
+                    <li><strong>Automation:</strong> a PowerShell script that adds users in bulk</li>
                     <li><strong>Rollback:</strong> VirtualBox snapshots taken at each milestone</li>
                 </ul>
             </div>
@@ -99,6 +102,9 @@
                     <li>Renamed the server to DC01 and took a clean-install snapshot.</li>
                     <li>Installed the Active Directory Domain Services role and promoted the server to a domain controller for lab.local, using two PowerShell commands.</li>
                     <li>Signed in as the domain administrator and created the organizational unit, user, group, and shared folder.</li>
+                    <li>Created an account lockout policy in Group Policy and applied it to the domain.</li>
+                    <li>Built a Windows client virtual machine and joined it to lab.local.</li>
+                    <li>Wrote a PowerShell script that adds users to Active Directory in bulk.</li>
                 </ol>
             </div>
         </section>
@@ -106,27 +112,15 @@
         <section class="process-section">
             <h2 class="process-title">Support tasks practiced</h2>
             <div class="process-content">
-                <!-- COMPLETED: finished "In progress" items can move into this list -->
                 <ul class="lab-list">
                     <li><strong>New user setup:</strong> created an account with a temporary password that must be changed at first sign-in</li>
+                    <li><strong>Bulk user creation:</strong> wrote a PowerShell script that adds many users at once instead of one at a time</li>
                     <li><strong>Password reset and account unlock:</strong> done from Active Directory Users and Computers</li>
+                    <li><strong>Account lockout policy:</strong> used Group Policy to lock accounts after repeated failed sign-ins, a standard defense against password guessing</li>
+                    <li><strong>Domain join:</strong> joined a Windows client to lab.local, the same step used to set up a new employee’s computer</li>
                     <li><strong>Group membership:</strong> added a user to a security group to grant access</li>
                     <li><strong>File share permissions:</strong> shared a folder and gave access to a group rather than to individual users</li>
                     <li><strong>Offboarding:</strong> disabled and re-enabled an account, the usual first step when someone leaves</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- IN PROGRESS: move an item up only once it is finished; remove this section when it is empty.
-             The homepage card (portfolio/index.html) names these items too. -->
-        <section class="process-section in-progress" id="in-progress">
-            <h2 class="process-title">In progress</h2>
-            <div class="process-content">
-                <p>These parts of the lab are not finished yet.</p>
-                <ul class="lab-list">
-                    <li><strong>Group Policy:</strong> an account lockout rule</li>
-                    <li><strong>Windows client:</strong> a second virtual machine to join to the domain</li>
-                    <li><strong>PowerShell:</strong> scripts for creating users in bulk</li>
                 </ul>
             </div>
         </section>
